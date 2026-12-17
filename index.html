@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b46">
+  <meta name="description" content="الموقع الرسمي لـ Doey — تابع حساباتي واكتشف مشاريعي.">
+  <title>Doey | الموقع الرسمي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#06142f; --blue:#168cff; --cyan:#49d7ff; --text:#f4f8ff; --muted:#a9bddb; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; min-height:100vh; font-family:"Cairo",sans-serif; color:var(--text);
+      background:radial-gradient(circle at 15% 15%,#123e83 0,transparent 30%),
+                 radial-gradient(circle at 85% 75%,#073d70 0,transparent 32%),
+                 linear-gradient(145deg,#040d20,#071b3d 55%,#06142f);
+      overflow-x:hidden;
+    }
+    .glow { position:fixed; width:260px; height:260px; border-radius:50%; filter:blur(90px); opacity:.22; pointer-events:none; }
+    .g1 { background:#168cff; top:8%; right:-100px; }
+    .g2 { background:#00d5ff; bottom:4%; left:-110px; }
+    .wrap { width:min(1050px,calc(100% - 36px)); margin:auto; position:relative; }
+    header { display:flex; align-items:center; justify-content:space-between; padding:23px 0; gap:15px; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:900; font-size:1.25rem; letter-spacing:.5px; }
+    .brand-mark { display:grid; place-items:center; width:42px; height:42px; border-radius:14px; background:linear-gradient(135deg,var(--blue),var(--cyan)); box-shadow:0 8px 30px #168cff55; }
+    .top-tag { color:#b8d9ff; border:1px solid #4caaff55; background:#0c2a51aa; border-radius:999px; padding:7px 14px; font-size:.8rem; }
+    nav { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; padding:0 0 12px; }
+    nav a { color:#c5dcf7; text-decoration:none; font-size:.88rem; padding:7px 13px; border-radius:10px; }
+    nav a:hover { background:#ffffff12; color:white; }
+    main { padding:47px 0 70px; text-align:center; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; color:#8edcff; background:#0c3762aa; border:1px solid #38baff55; border-radius:999px; padding:7px 15px; font-size:.85rem; }
+    .dot { width:7px; height:7px; border-radius:50%; background:#4ce2ff; box-shadow:0 0 12px #4ce2ff; }
+    h1 { font-size:clamp(2.7rem,8vw,5.4rem); line-height:1.15; margin:22px 0 12px; font-weight:900; letter-spacing:-2px; }
+    h1 .name { background:linear-gradient(90deg,#fff,#72d9ff 55%,#238bff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .intro { max-width:650px; margin:0 auto; color:var(--muted); font-size:1.05rem; line-height:2; }
+    .section { margin-top:74px; text-align:right; scroll-margin-top:20px; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:15px; margin-bottom:20px; }
+    .section-kicker { color:#75d7ff; font-size:.78rem; font-weight:800; letter-spacing:1px; }
+    h2.section-title { margin:3px 0 0; font-size:1.8rem; }
+    .section-desc { color:var(--muted); font-size:.9rem; margin:5px 0 0; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; text-align:right; }
+    .card { position:relative; overflow:hidden; padding:25px; min-height:220px; border-radius:24px; border:1px solid #8bcaff25; background:linear-gradient(145deg,#12325a99,#0a1d3acc); box-shadow:0 18px 50px #0003; transition:.25s ease; }
+    .card:hover { transform:translateY(-6px); border-color:#58c5ff88; box-shadow:0 22px 55px #168cff25; }
+    .card:before { content:""; position:absolute; width:140px; height:140px; border-radius:50%; background:var(--accent); filter:blur(65px); opacity:.17; top:-65px; left:-45px; pointer-events:none; }
+    .icon { display:grid; place-items:center; width:54px; height:54px; border-radius:17px; background:color-mix(in srgb,var(--accent) 18%,transparent); border:1px solid color-mix(in srgb,var(--accent) 45%,transparent); color:var(--accent); margin-bottom:18px; }
+    .icon svg { width:27px; height:27px; fill:currentColor; }
+    .card h3 { margin:0 0 5px; font-size:1.3rem; }
+    .card p { margin:0 0 20px; color:var(--muted); font-size:.9rem; line-height:1.9; }
+    .action { display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; color:white; font-weight:800; font-size:.9rem; padding:10px 17px; border-radius:12px; background:linear-gradient(100deg,#147ee8,#21b9ed); box-shadow:0 8px 22px #168cff30; border:0; cursor:pointer; font-family:inherit; }
+    .action:hover { filter:brightness(1.12); }
+    .discord-note { color:#b6cbe7; font-size:.78rem; margin-top:10px; }
+    .projects-tools { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+    .search-wrap { position:relative; flex:1; }
+    .search-wrap input { width:100%; border:1px solid #78bfff3d; background:#081e3de8; color:#f4f8ff; border-radius:14px; padding:13px 45px 13px 15px; font:inherit; outline:none; }
+    .search-wrap input:focus { border-color:#4dbdff; box-shadow:0 0 0 3px #168cff22; }
+    .search-wrap input::placeholder { color:#8ea8c8; }
+    .search-icon { position:absolute; right:15px; top:50%; transform:translateY(-50%); color:#8fcfff; font-size:1.1rem; }
+    .project-card { display:flex; align-items:center; gap:18px; padding:20px; min-height:unset; }
+    .project-logo { flex:0 0 66px; width:66px; height:66px; display:grid; place-items:center; border-radius:19px; background:linear-gradient(145deg,#176bc4,#44caff); color:white; font-size:1.7rem; font-weight:900; box-shadow:0 10px 28px #168cff35; }
+    .project-info { flex:1; min-width:0; }
+    .project-info h3 { margin:0 0 5px; }
+    .project-info p { margin:0; }
+    .project-meta { display:flex; flex-wrap:wrap; gap:8px; margin-top:11px; }
+    .chip { font-size:.74rem; color:#a9dfff; border:1px solid #4caaff42; background:#0b3158; border-radius:999px; padding:4px 10px; }
+    .empty { display:none; padding:24px; text-align:center; border:1px dashed #5e9bc955; color:var(--muted); border-radius:18px; }
+
+    .game-card { padding:24px; }
+    .game-card .game-top { display:flex; align-items:center; gap:16px; margin-bottom:14px; }
+    .game-logo { flex:0 0 82px; width:82px; height:82px; display:block; object-fit:cover; border-radius:19px; border:1px solid #7bcaff55; box-shadow:0 10px 28px #168cff35; }
+    .game-card h3 { margin:0 0 4px; }
+    .game-card .game-type { color:#82d8ff; font-size:.8rem; margin:0; }
+    .game-card .game-description { color:var(--muted); line-height:2; margin:0; }
+    .game-search { margin-bottom:18px; }
+    .about { margin:28px auto 0; padding:22px; border-radius:20px; border:1px solid #78bfff22; background:#0a2344a8; max-width:680px; text-align:center; color:#c5d9f2; }
+    .about strong { color:#80d8ff; }
+    footer { text-align:center; padding:0 0 28px; color:#8099bb; font-size:.82rem; }
+    footer span { color:#5fcaff; }
+    .copyright-note { max-width:760px; margin:8px auto 0; color:#8fa9c9; font-size:.75rem; line-height:1.9; }
+    @media(max-width:760px) {
+      .cards { grid-template-columns:1fr; max-width:500px; margin-inline:auto; }
+      main { padding-top:35px; }
+      .card { min-height:unset; }
+      .section-head { align-items:start; flex-direction:column; }
+      .project-card { align-items:flex-start; }
+      .top-tag { font-size:.7rem; }
+    }
+    @media(max-width:420px) { .project-card { flex-direction:column; } .project-logo { width:58px;height:58px;flex-basis:58px; } }
+  </style>
+</head>
+<body>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap">
+    <header>
+      <div class="brand"><div class="brand-mark">✦</div><span>DOEY</span></div>
+      <div class="top-tag">الموقع الرسمي</div>
+    </header>
+    <nav aria-label="التنقل">
+      <a href="#home">الرئيسية</a>
+      <a href="#social">حساباتي</a>
+      <a href="#projects">مشاريعي</a>
+      <a href="#games">تعريف الألعاب</a>
+    </nav>
+
+    <main id="home">
+      <div class="eyebrow"><span class="dot"></span> أهلاً بك في موقعي الرسمي</div>
+      <h1>أنا <span class="name">Doey</span></h1>
+      <p class="intro">مرحباً بك! يسعدني وجودك هنا. يمكنك متابعة حساباتي على منصات التواصل الاجتماعي، واكتشاف مشاريعي وأعمالي في مكان واحد. 💙</p>
+
+      <section class="section" id="social">
+        <div class="section-head">
+          <div><div class="section-kicker">تواصل معي</div><h2 class="section-title">حساباتي الرسمية</h2><p class="section-desc">تابعني على منصات التواصل الاجتماعي.</p></div>
+        </div>
+        <div class="cards">
+          <article class="card" style="--accent:#55aaff">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.6V13h2.7v8h3.2z"/></svg></div>
+            <h3>Facebook</h3><p>تابع صفحتي للاطلاع على آخر المنشورات والتحديثات.</p>
+            <a class="action" href="https://www.facebook.com/ayman11xd108" target="_blank" rel="noopener noreferrer">زيارة الصفحة <span>↗</span></a>
+          </article>
+          <article class="card" style="--accent:#ff6478">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></div>
+            <h3>YouTube</h3><p>شاهد الفيديوهات والمحتوى الذي أقدمه على قناتي.</p>
+            <a class="action" href="https://youtube.com/@doeyplaytime01?si=TgaSaSbwls3Gfx6A" target="_blank" rel="noopener noreferrer">زيارة القناة <span>↗</span></a>
+          </article>
+          <article class="card" style="--accent:#9c9bff">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.7 5.1A18.8 18.8 0 0 0 15 3.6l-.6 1.2a17.4 17.4 0 0 0-4.8 0L9 3.6a18.8 18.8 0 0 0-4.7 1.5C1.3 9.5.5 13.8.9 18.1a19 19 0 0 0 5.8 2.9l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a13.5 13.5 0 0 0 11 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a19 19 0 0 0 5.8-2.9c.5-5-.8-9.2-3.4-13zM8.7 14.8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm6.6 0c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg></div>
+            <h3>Discord</h3><p>يمكنك العثور عليّ باستخدام اسم المستخدم الخاص بي.</p>
+            <button class="action" id="copyDiscord" type="button">نسخ اسم المستخدم <span>⧉</span></button>
+            <div class="discord-note" id="copyStatus">doey55_42625</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="section-head">
+          <div><div class="section-kicker">أعمالي وإبداعي</div><h2 class="section-title">مشاريعي</h2><p class="section-desc">اكتشف المشاريع التي أعمل عليها.</p></div>
+        </div>
+        <div class="projects-tools">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="projectSearch" type="search" placeholder="ابحث عن مشروع..." aria-label="ابحث عن مشروع">
+          </div>
+        </div>
+        <div class="cards" id="projectList">
+          <article class="card project-card" data-search="relax ريلاكس geometry dash جيمتري داش مرحلة لعبة">
+            <div class="project-logo" aria-hidden="true">GD</div>
+            <div class="project-info">
+              <h3>Relax</h3>
+              <p>مرحلة من تصميمي في لعبة Geometry Dash.</p>
+              <div class="project-meta">
+                <span class="chip">Geometry Dash</span>
+                <span class="chip">مرحلة</span>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="empty" id="noProjects">لم يتم العثور على مشروع يطابق بحثك.</div>
+      </section>
+
+
+      <section class="section" id="games">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">معلومات الألعاب</div>
+            <h2 class="section-title">تعريف الألعاب</h2>
+            <p class="section-desc">نبذة مختصرة عن الألعاب التي أهتم بها وأعمل على مشاريع مرتبطة بها.</p>
+          </div>
+        </div>
+        <div class="search-wrap game-search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="gameSearch" type="search" placeholder="ابحث عن لعبة..." aria-label="ابحث عن لعبة">
+        </div>
+        <div class="cards" id="gameList">
+          <article class="card game-card" data-search="geometry dash جيمتري داش روبتوب robtop platformer rhythm">
+            <div class="game-top">
+              <img class="game-logo" src="assets/geometry-dash-icon.webp" alt="أيقونة لعبة Geometry Dash">
+              <div>
+                <h3>Geometry Dash</h3>
+                <p class="game-type">لعبة منصات وإيقاع</p>
+              </div>
+            </div>
+            <p class="game-description">
+              Geometry Dash هي لعبة منصات تعتمد على الإيقاع، طوّرتها شركة RobTop Games.
+              يتحكم اللاعب في أيقونة تتحرك عبر مراحل مليئة بالعوائق، ويحتاج إلى القفز والطيران
+              وتوقيت حركاته بدقة مع الموسيقى لتجاوز التحديات والوصول إلى نهاية المرحلة.
+              وتتيح اللعبة أيضاً إنشاء مراحل مخصصة ومشاركتها مع لاعبين آخرين باستخدام محرر المراحل.
+            </p>
+            <div class="project-meta">
+              <span class="chip">RobTop Games</span>
+              <span class="chip">موسيقى وإيقاع</span>
+              <span class="chip">محرر مراحل</span>
+            </div>
+          </article>
+        </div>
+        <div class="empty" id="noGames">لم يتم العثور على لعبة تطابق بحثك.</div>
+      </section>
+
+      <div class="about">شكراً لزيارتك! <strong>ترقّب المزيد من المشاريع والتحديثات قريباً.</strong> 💙</div>
+    </main>
+    <footer>
+      <div>© 2026 <span>Doey</span> — جميع الحقوق محفوظة.</div>
+      <div class="copyright-note">المحتوى الأصلي والتصاميم والأعمال المنشورة في هذا الموقع محفوظة لصاحبها. يُمنع نسخها أو إعادة نشرها أو استخدامها دون إذن مسبق من صاحب الحقوق، مع مراعاة الاستثناءات التي يجيزها القانون.</div>
+    </footer>
+  </div>
+  <script>
+    const copyButton = document.getElementById('copyDiscord');
+    const status = document.getElementById('copyStatus');
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('doey55_42625');
+        status.textContent = 'تم نسخ اسم المستخدم بنجاح ✓';
+      } catch (e) {
+        status.textContent = 'اسم المستخدم: doey55_42625';
+      }
+    });
+
+
+    const gameSearch = document.getElementById('gameSearch');
+    const gameCards = [...document.querySelectorAll('#gameList .game-card')];
+    const noGames = document.getElementById('noGames');
+    gameSearch.addEventListener('input', () => {
+      const query = gameSearch.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      gameCards.forEach(card => {
+        const haystack = (card.innerText + ' ' + card.dataset.search).toLocaleLowerCase();
+        const match = haystack.includes(query);
+        card.style.display = match ? 'block' : 'none';
+        if (match) visible++;
+      });
+      noGames.style.display = visible ? 'none' : 'block';
+    });
+
+    const search = document.getElementById('projectSearch');
+    const projects = [...document.querySelectorAll('#projectList .project-card')];
+    const empty = document.getElementById('noProjects');
+    search.addEventListener('input', () => {
+      const query = search.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      projects.forEach(card => {
+        const haystack = (card.innerText + ' ' + card.dataset.search).toLocaleLowerCase();
+        const match = haystack.includes(query);
+        card.style.display = match ? 'flex' : 'none';
+        if (match) visible++;
+      });
+      empty.style.display = visible ? 'none' : 'block';
+    });
+  </script>
+</body>
+</html>
