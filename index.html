@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b46">
+  <meta name="description" content="الموقع الرسمي لـ Doey — تابع حساباتي واكتشف مشاريعي.">
+  <title>Doey | الموقع الرسمي</title>
+  <meta name="color-scheme" content="dark">
+  <meta name="author" content="Doey">
+  <meta name="copyright" content="© 2026 Doey">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Doey","inLanguage":"ar","description":"الموقع الرسمي لـ Doey — حساباتي ومشاريعي وتعريف بالألعاب."}</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Doey | الموقع الرسمي">
+  <meta property="og:description" content="تابع حساباتي واكتشف مشاريعي في Geometry Dash.">
+  <meta property="og:image" content="geometry-dash-icon.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23bfe6ff'/%3E%3Cellipse cx='16' cy='25' rx='13' ry='4.2' fill='%230a2f73'/%3E%3Cpath d='M8.5 24.5V9.5c0-1.7 1.4-3 3-3h9c1.6 0 3 1.3 3 3v15c-2 1.1-4.6 1.7-7.5 1.7s-5.5-.6-7.5-1.7z' fill='%2312408f'/%3E%3Cpath d='M8.5 20.6c2 1.1 4.6 1.7 7.5 1.7s5.5-.6 7.5-1.7v-3.2c-2 1.1-4.6 1.7-7.5 1.7s-5.5-.6-7.5-1.7z' fill='%232b6fd6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#06142f; --blue:#168cff; --cyan:#49d7ff; --text:#f4f8ff; --muted:#a9bddb; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; min-height:100vh; font-family:"Cairo",sans-serif; color:var(--text);
+      background:radial-gradient(circle at 15% 15%,#123e83 0,transparent 30%),
+                 radial-gradient(circle at 85% 75%,#073d70 0,transparent 32%),
+                 linear-gradient(145deg,#040d20,#071b3d 55%,#06142f);
+      overflow-x:hidden;
+    }
+    .glow { position:fixed; width:260px; height:260px; border-radius:50%; filter:blur(90px); opacity:.22; pointer-events:none; }
+    .g1 { background:#168cff; top:8%; right:-100px; }
+    .g2 { background:#00d5ff; bottom:4%; left:-110px; }
+    .wrap { width:min(1050px,calc(100% - 36px)); margin:auto; position:relative; }
+    header { display:flex; align-items:center; justify-content:space-between; padding:23px 0; gap:15px; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:900; font-size:1.25rem; letter-spacing:.5px; }
+    .brand-mark { display:grid; place-items:center; width:42px; height:42px; border-radius:14px; background:linear-gradient(135deg,#bfe6ff,#6fcdfb); box-shadow:0 8px 30px #168cff44; }
+    .top-tag { color:#b8d9ff; border:1px solid #4caaff55; background:#0c2a51aa; border-radius:999px; padding:7px 14px; font-size:.8rem; }
+    nav { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; padding:0 0 12px; }
+    nav a { color:#c5dcf7; text-decoration:none; font-size:.88rem; padding:7px 13px; border-radius:10px; }
+    nav a:hover { background:#ffffff12; color:white; }
+    main { padding:47px 0 70px; text-align:center; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; color:#8edcff; background:#0c3762aa; border:1px solid #38baff55; border-radius:999px; padding:7px 15px; font-size:.85rem; }
+    .dot { width:7px; height:7px; border-radius:50%; background:#4ce2ff; box-shadow:0 0 12px #4ce2ff; }
+    h1 { font-size:clamp(2.7rem,8vw,5.4rem); line-height:1.15; margin:22px 0 12px; font-weight:900; letter-spacing:0; }
+    h1 .name { background:linear-gradient(90deg,#fff,#72d9ff 55%,#238bff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .intro { max-width:650px; margin:0 auto; color:var(--muted); font-size:1.05rem; line-height:2; }
+    .section { margin-top:74px; text-align:right; scroll-margin-top:20px; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:15px; margin-bottom:20px; }
+    .section-kicker { color:#75d7ff; font-size:.85rem; font-weight:800; }
+    h2.section-title { margin:3px 0 0; font-size:1.8rem; }
+    .section-desc { color:var(--muted); font-size:.9rem; margin:5px 0 0; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; text-align:right; }
+    .card { position:relative; overflow:hidden; padding:25px; min-height:220px; border-radius:24px; border:1px solid #8bcaff25; background:linear-gradient(145deg,#12325a99,#0a1d3acc); box-shadow:0 18px 50px #0003; transition:.25s ease; }
+    .card:hover { transform:translateY(-6px); border-color:#58c5ff88; box-shadow:0 22px 55px #168cff25; }
+    .card:before { content:""; position:absolute; width:140px; height:140px; border-radius:50%; background:var(--accent); filter:blur(65px); opacity:.17; top:-65px; left:-45px; pointer-events:none; }
+    .icon { display:grid; place-items:center; width:54px; height:54px; border-radius:17px; background:color-mix(in srgb,var(--accent) 18%,transparent); border:1px solid color-mix(in srgb,var(--accent) 45%,transparent); color:var(--accent); margin-bottom:18px; }
+    .icon svg { width:27px; height:27px; fill:currentColor; }
+    .card h3 { margin:0 0 5px; font-size:1.3rem; }
+    .card p { margin:0 0 20px; color:var(--muted); font-size:.9rem; line-height:1.9; }
+    .action { display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; color:white; font-weight:800; font-size:.9rem; padding:10px 17px; border-radius:12px; background:linear-gradient(100deg,#147ee8,#21b9ed); box-shadow:0 8px 22px #168cff30; border:0; cursor:pointer; font-family:inherit; }
+    .action:hover { filter:brightness(1.12); }
+    .discord-note { color:#b6cbe7; font-size:.85rem; margin-top:10px; direction:ltr; text-align:right; }
+    .projects-tools { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+    .search-wrap { position:relative; flex:1; }
+    .search-wrap input { width:100%; border:1px solid #78bfff3d; background:#081e3de8; color:#f4f8ff; border-radius:14px; padding:13px 45px 13px 15px; font:inherit; outline:none; }
+    .search-wrap input:focus { border-color:#4dbdff; box-shadow:0 0 0 3px #168cff22; }
+    .search-wrap input::placeholder { color:#8ea8c8; }
+    .search-icon { position:absolute; right:15px; top:50%; transform:translateY(-50%); color:#8fcfff; font-size:1.1rem; }
+    .project-card { display:flex; align-items:center; gap:18px; padding:20px; min-height:unset; }
+    .project-logo { flex:0 0 66px; width:66px; height:66px; display:grid; place-items:center; border-radius:19px; background:linear-gradient(145deg,#176bc4,#44caff); color:white; font-size:1.7rem; font-weight:900; box-shadow:0 10px 28px #168cff35; }
+    .project-info { flex:1; min-width:0; }
+    .project-info h3 { margin:0 0 5px; }
+    .project-info p { margin:0; }
+    .project-meta { display:flex; flex-wrap:wrap; gap:8px; margin-top:11px; }
+    .chip { font-size:.74rem; color:#a9dfff; border:1px solid #4caaff42; background:#0b3158; border-radius:999px; padding:4px 10px; }
+    .empty { display:none; padding:24px; text-align:center; border:1px dashed #5e9bc955; color:var(--muted); border-radius:18px; }
+
+    .game-card { padding:24px; }
+    .game-card .game-top { display:flex; align-items:center; gap:16px; margin-bottom:14px; }
+    .game-logo { flex:0 0 82px; width:82px; height:82px; display:block; object-fit:cover; border-radius:19px; border:1px solid #7bcaff55; box-shadow:0 10px 28px #168cff35; }
+    .game-card h3 { margin:0 0 4px; }
+    .game-card .game-type { color:#82d8ff; font-size:.8rem; margin:0; }
+    .game-card .game-description { color:var(--muted); line-height:2; margin:0; }
+    .game-search { margin-bottom:18px; }
+    .about { margin:28px auto 0; padding:22px; border-radius:20px; border:1px solid #78bfff22; background:#0a2344a8; max-width:680px; text-align:center; color:#c5d9f2; }
+    .about strong { color:#80d8ff; }
+    footer { text-align:center; padding:0 0 28px; color:#8099bb; font-size:.82rem; }
+    footer span { color:#5fcaff; }
+    .copyright-note { max-width:760px; margin:8px auto 0; color:#8fa9c9; font-size:.75rem; line-height:1.9; }
+    @media(max-width:760px) {
+      .cards { grid-template-columns:1fr; max-width:500px; margin-inline:auto; }
+      main { padding-top:35px; }
+      .card { min-height:unset; }
+      .section-head { align-items:start; flex-direction:column; }
+      .project-card { align-items:flex-start; }
+      .top-tag { font-size:.7rem; }
+    }
+    @media(max-width:420px) { .project-card { flex-direction:column; } .project-logo { width:58px;height:58px;flex-basis:58px; } }
+  
+    [hidden] { display:none !important; }
+    .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+    .skip { position:absolute; top:-60px; right:12px; background:#fff; color:#06142f; padding:10px 16px; border-radius:10px; font-weight:800; z-index:50; text-decoration:none; }
+    .skip:focus { top:12px; }
+    :focus-visible { outline:3px solid var(--cyan); outline-offset:3px; }
+    header { position:sticky; top:0; z-index:20; flex-wrap:wrap; padding:14px 0; background:#06142f73; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid #8bcaff1a; }
+    header nav { padding:0; }
+    nav a { padding:9px 14px; }
+    nav a[aria-current="true"] { background:#ffffff18; color:#fff; }
+    .section { scroll-margin-top:90px; }
+    #projectList, #gameList { grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr)); }
+    #gameList .game-card { grid-column:1 / -1; }
+    .project-card:hover, .game-card:hover { transform:none; }
+    .project-logo { overflow:hidden; padding:0; }
+    .project-logo img { width:100%; height:100%; object-fit:cover; display:block; }
+    .about { margin-top:60px; }
+    @media(max-width:760px) { header { justify-content:center; } .brand { width:100%; justify-content:center; } main { padding-top:28px; } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+  
+    .post { max-width:680px; padding:26px; border-radius:24px; border:1px solid #8bcaff25; background:linear-gradient(145deg,#12325a99,#0a1d3acc); box-shadow:0 18px 50px #0003; }
+    .post-text { margin:0; white-space:pre-line; line-height:2.1; font-size:1.05rem; color:var(--text); }
+    .post-source { display:flex; align-items:center; gap:10px; margin-top:20px; padding-top:16px; border-top:1px solid #8bcaff1f; color:var(--muted); font-size:.88rem; }
+    .post-source a { display:inline-flex; align-items:center; gap:8px; color:#9cc9ff; text-decoration:none; font-weight:700; }
+    .post-source a:hover { color:#fff; }
+    .post-source svg { width:20px; height:20px; fill:#55aaff; }
+  
+    .search-wrap input { padding:13px 50px 13px 44px; }
+    .search-wrap input::-webkit-search-cancel-button { display:none; }
+    .search-btn { position:absolute; right:5px; top:50%; transform:translateY(-50%); width:40px; height:40px; border:0; border-radius:11px; background:transparent; color:#8fcfff; font-size:1.3rem; cursor:pointer; display:grid; place-items:center; }
+    .search-btn:hover { background:#168cff2a; color:#fff; }
+    .search-clear { position:absolute; left:8px; top:50%; transform:translateY(-50%); width:30px; height:30px; border:0; border-radius:50%; background:#ffffff18; color:#d6e8ff; font-size:1.2rem; line-height:1; cursor:pointer; }
+    .search-clear:hover { background:#ffffff30; }
+  
+    .game-logo.text-logo { display:grid; place-items:center; background:linear-gradient(145deg,#c2185b,#ff6b9d); color:#fff; font-weight:900; font-size:1.8rem; }
+    .game-card .game-description + .game-description { margin-top:12px; }
+    .chapters { list-style:none; margin:16px 0 0; padding:0; display:grid; gap:8px; }
+    .chapters li { display:flex; gap:12px; align-items:baseline; padding:10px 14px; border-radius:12px; background:#0b2a4f99; border:1px solid #78bfff1f; line-height:1.8; font-size:.92rem; color:#c5d9f2; }
+    .chapters b { color:#fff; white-space:nowrap; direction:ltr; }
+    .chapters .when { margin-inline-start:auto; color:#8fb6e0; font-size:.8rem; white-space:nowrap; }
+    @media(max-width:560px) { .chapters li { flex-wrap:wrap; } .chapters .when { margin-inline-start:0; } }
+  
+    .auth-bar { display:flex; align-items:center; gap:10px; }
+    .auth-btn { font:inherit; font-weight:800; font-size:.9rem; padding:9px 16px; border-radius:12px; border:1px solid #78bfff40; background:linear-gradient(135deg,var(--blue),#2f6bff); color:#fff; cursor:pointer; }
+    .auth-btn.ghost { background:transparent; color:#cfe3ff; }
+    .auth-btn:disabled { opacity:.5; cursor:not-allowed; }
+    .auth-user { color:#cfe3ff; font-weight:700; font-size:.9rem; }
+    .muted { color:var(--muted); font-size:.88rem; }
+    .post-actions { display:flex; align-items:center; gap:16px; margin-top:16px; }
+    .like-btn { font:inherit; font-weight:800; display:inline-flex; gap:8px; align-items:center; padding:9px 16px; border-radius:999px; border:1px solid #78bfff40; background:#0b2a4f99; color:#d6e8ff; cursor:pointer; }
+    .like-btn .heart { font-size:1.15rem; }
+    .like-btn.on { color:#ff7aa8; border-color:#ff7aa860; }
+    .like-btn:disabled { opacity:.5; cursor:not-allowed; }
+    .comment-list { list-style:none; margin:16px 0 0; padding:0; display:grid; gap:10px; }
+    .comment { padding:12px 14px; border-radius:14px; background:#0b2a4f99; border:1px solid #78bfff1f; }
+    .comment p { margin:6px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.8; }
+    .c-head { display:flex; gap:10px; align-items:center; }
+    .c-head time { color:var(--muted); font-size:.78rem; margin-inline-end:auto; }
+    .c-del { font:inherit; font-size:.78rem; background:none; border:0; color:#ff9db8; cursor:pointer; }
+    #commentForm { margin-top:14px; display:grid; gap:8px; }
+    #commentForm textarea, #authDialog input { font:inherit; width:100%; padding:11px 14px; border-radius:12px; border:1px solid #78bfff33; background:#0a1d3acc; color:var(--text); }
+    .c-row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    #authDialog { border:1px solid #78bfff40; border-radius:22px; background:#0a1d3a; color:var(--text); padding:24px; width:min(92vw,400px); }
+    #authDialog::backdrop { background:#020a1acc; backdrop-filter:blur(4px); }
+    #authDialog form { display:grid; gap:14px; }
+    #authDialog label { display:grid; gap:6px; font-size:.9rem; font-weight:700; }
+    .d-head { display:flex; justify-content:space-between; align-items:center; }
+    .d-head h2 { margin:0; font-size:1.2rem; }
+    .auth-btn.primary { padding:12px; }
+    .d-links { display:flex; justify-content:space-between; }
+    .link { font:inherit; font-size:.85rem; background:none; border:0; color:#8fcfff; cursor:pointer; text-decoration:underline; }
+  
+    #commentForm input { font:inherit; width:100%; padding:11px 14px; border-radius:12px; border:1px solid #78bfff33; background:#0a1d3acc; color:var(--text); }
+    footer .link { opacity:.55; } footer .link:hover { opacity:1; }
+  
+    .more { margin-top:10px; }
+    .more summary { cursor:pointer; list-style:none; display:inline-flex; align-items:center; gap:8px; padding:9px 16px; border-radius:12px; border:1px solid #78bfff40; background:#0b2a4f99; color:#cfe3ff; font-weight:800; font-size:.9rem; }
+    .more summary::-webkit-details-marker { display:none; }
+    .more summary::after { content:"▾"; transition:transform .2s; }
+    .more[open] summary::after { transform:rotate(180deg); }
+    .more[open] summary { margin-bottom:14px; }
+    .legal { max-width:760px; margin:10px auto 0; text-align:right; }
+    .legal summary { cursor:pointer; text-align:center; color:#9cc9ff; font-weight:700; }
+    .legal ol { margin:12px 0 0; padding-inline-start:22px; color:#8fa9c9; font-size:.78rem; line-height:2; }
+    .legal li { margin-bottom:6px; } .legal b { color:#c5d9f2; }
+    footer > div + div, footer > details { margin-top:8px; }
+    #toTop { position:fixed; bottom:max(18px,env(safe-area-inset-bottom)); left:18px; z-index:30; width:46px; height:46px; border-radius:50%; border:1px solid #78bfff55; background:#0a1d3ae6; color:#fff; font-size:1.3rem; cursor:pointer; backdrop-filter:blur(8px); }
+    #toast { position:fixed; bottom:max(24px,env(safe-area-inset-bottom)); left:50%; transform:translate(-50%,20px); opacity:0; pointer-events:none; background:#0a1d3af2; color:#fff; border:1px solid #78bfff55; padding:11px 20px; border-radius:14px; font-weight:700; z-index:40; transition:.25s; }
+    #toast.show { opacity:1; transform:translate(-50%,0); }
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion:no-preference) {
+        @keyframes rise { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
+        .section .card, .post { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% entry 30%; }
+      }
+    }
+  
+    .link-list li { align-items:center; }
+    .ch-name { color:#c5d9f2; }
+    .play-btn { margin-inline-start:auto; display:inline-flex; gap:8px; align-items:center; padding:8px 14px; border-radius:11px; background:linear-gradient(135deg,var(--blue),#2f6bff); color:#fff; font-weight:800; font-size:.82rem; text-decoration:none; white-space:nowrap; }
+    .play-btn:hover { filter:brightness(1.12); }
+    .links-note { max-width:760px; margin-top:18px; line-height:1.9; }
+    @media(max-width:560px) { .link-list li { flex-wrap:wrap; } .play-btn { margin-inline-start:0; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#home">تخطَّ إلى المحتوى</a>
+  <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
+  <div class="wrap">
+    <header>
+      <div class="brand"><div class="brand-mark"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><ellipse cx="16" cy="25" rx="13" ry="4.2" fill="#0a2f73"/><path d="M8.5 24.5V9.5c0-1.7 1.4-3 3-3h9c1.6 0 3 1.3 3 3v15c-2 1.1-4.6 1.7-7.5 1.7s-5.5-.6-7.5-1.7z" fill="#12408f"/><path d="M8.5 20.6c2 1.1 4.6 1.7 7.5 1.7s5.5-.6 7.5-1.7v-3.2c-2 1.1-4.6 1.7-7.5 1.7s-5.5-.6-7.5-1.7z" fill="#2b6fd6"/><ellipse cx="16" cy="6.8" rx="6.5" ry="1.4" fill="#0e3a82"/></svg></div><span>DOEY</span></div>
+      <nav aria-label="التنقل">
+        <a href="#home">الرئيسية</a>
+        <a href="#social">حساباتي</a>
+        <a href="#posts">منشورات</a>
+        <a href="#projects">مشاريعي</a>
+        <a href="#games">الألعاب</a>
+        <a href="#links">روابط الألعاب</a>
+      </nav>
+    </header>
+
+    <main id="home" tabindex="-1">
+      <div class="eyebrow"><span class="dot"></span> أهلاً بك في موقعي الرسمي</div>
+      <h1>أنا <span class="name">Doey</span></h1>
+      <p class="intro">مرحباً بك! يسعدني وجودك هنا. يمكنك متابعة حساباتي على منصات التواصل الاجتماعي، واكتشاف مشاريعي وأعمالي في مكان واحد. 💙</p>
+
+      <section class="section" id="social">
+        <div class="section-head">
+          <div><div class="section-kicker">تواصل معي</div><h2 class="section-title">حساباتي الرسمية</h2><p class="section-desc">تابعني على منصات التواصل الاجتماعي.</p></div>
+        </div>
+        <div class="cards">
+          <article class="card" style="--accent:#55aaff">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.6V13h2.7v8h3.2z"/></svg></div>
+            <h3>Facebook</h3><p>تابع صفحتي للاطلاع على آخر المنشورات والتحديثات.</p>
+            <a class="action" href="https://www.facebook.com/ayman11xd108" target="_blank" rel="noopener noreferrer">زيارة الصفحة <span class="sr-only">(يفتح في نافذة جديدة)</span><span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="card" style="--accent:#ff6478">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></div>
+            <h3>YouTube</h3><p>شاهد الفيديوهات والمحتوى الذي أقدمه على قناتي.</p>
+            <a class="action" href="https://youtube.com/@doeyplaytime01" target="_blank" rel="noopener noreferrer">زيارة القناة <span class="sr-only">(يفتح في نافذة جديدة)</span><span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="card" style="--accent:#9c9bff">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.7 5.1A18.8 18.8 0 0 0 15 3.6l-.6 1.2a17.4 17.4 0 0 0-4.8 0L9 3.6a18.8 18.8 0 0 0-4.7 1.5C1.3 9.5.5 13.8.9 18.1a19 19 0 0 0 5.8 2.9l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a13.5 13.5 0 0 0 11 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a19 19 0 0 0 5.8-2.9c.5-5-.8-9.2-3.4-13zM8.7 14.8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm6.6 0c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg></div>
+            <h3>Discord</h3><p>يمكنك العثور عليّ باستخدام اسم المستخدم الخاص بي.</p>
+            <button class="action" id="copyDiscord" type="button">نسخ اسم المستخدم <span aria-hidden="true">⧉</span></button>
+            <div class="discord-note" id="copyStatus" role="status" aria-live="polite">doey55_42625</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="posts">
+        <div class="section-head">
+          <div><div class="section-kicker">آخر الأخبار</div><h2 class="section-title">منشورات</h2><p class="section-desc">منشوراتي المهمة من صفحاتي.</p></div>
+        </div>
+        <article class="post">
+          <p class="post-text">📌 منشور مثبث جديد لتعريف عن نفسي 📌
+انا دوي ✨ ( شخصية من عالم بوبي بلايتايم ) ✨
+رسام موهوب (في طور التطور ) ✨
+موقعي الخاص فيه جميع صفحاتي على مواقع التواصل الإجتماعي ( سيتحدث كل يوم 👀) ✨💙
+اهلا بالجميع في صفحتي 👀✨💙
+18/12/2026 📌✨</p>
+          <div class="post-source">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.6V13h2.7v8h3.2z"/></svg>
+            <span>منشور من</span>
+            <a href="https://www.facebook.com/ayman11xd108" target="_blank" rel="noopener noreferrer">فيسبوك <span class="sr-only">(يفتح في نافذة جديدة)</span></a>
+          </div>
+          <div class="post-actions">
+            <button type="button" class="like-btn" id="likeBtn" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span> إعجاب <span id="likeCount">0</span></button>
+            <button type="button" class="like-btn" id="shareBtn">↗ مشاركة</button>
+            <span class="muted" id="commentCount">0 تعليق</span>
+          </div>
+          <div class="comments">
+            <ul id="commentList" class="comment-list"></ul>
+            <form id="commentForm">
+              <label class="sr-only" for="commentText">اكتب تعليقاً</label>
+              <label class="sr-only" for="commentName">اسمك</label>
+              <input id="commentName" type="text" maxlength="20" required placeholder="اسمك (يظهر مع تعليقك)" autocomplete="nickname">
+              <textarea id="commentText" maxlength="500" rows="3" required placeholder="اكتب تعليقاً..."></textarea>
+              <div class="c-row"><span class="muted" id="commentError" role="alert"></span><button class="auth-btn" id="commentSubmit" type="submit">نشر التعليق</button></div>
+            </form>
+            <p class="muted" id="backendNote" hidden>الإعجابات والتعليقات ستعمل بعد ربط الموقع بالخدمة (راجع SETUP-AR.txt).</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="section-head">
+          <div><div class="section-kicker">أعمالي وإبداعي</div><h2 class="section-title">مشاريعي</h2><p class="section-desc">اكتشف المشاريع التي أعمل عليها.</p></div>
+        </div>
+        <div class="projects-tools">
+          <form class="search-wrap" role="search" id="projectForm">
+            <button class="search-btn" type="submit" aria-label="بحث">⌕</button>
+            <input id="projectSearch" type="search" placeholder="ابحث عن مشروع..." aria-label="ابحث عن مشروع" autocomplete="off" enterkeyhint="search">
+            <button class="search-clear" type="button" aria-label="مسح البحث" hidden>×</button>
+          </form>
+        </div>
+        <div class="cards" id="projectList">
+          <article class="card project-card" data-search="relax ريلاكس geometry dash جيمتري داش مرحلة لعبة">
+            <div class="project-logo"><img src="geometry-dash-icon.webp" alt="" width="66" height="66" loading="lazy" decoding="async"></div>
+            <div class="project-info">
+              <h3>Relax</h3>
+              <p>مرحلة من تصميمي في لعبة Geometry Dash.</p>
+              <div class="project-meta">
+                <span class="chip">Geometry Dash</span>
+                <span class="chip">مرحلة</span>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="empty" id="noProjects" role="status">لم يتم العثور على مشروع يطابق بحثك.</div>
+      </section>
+
+
+      <section class="section" id="games">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">معلومات الألعاب</div>
+            <h2 class="section-title">تعريف الألعاب</h2>
+            <p class="section-desc">نبذة مختصرة عن الألعاب التي أهتم بها وأعمل على مشاريع مرتبطة بها.</p>
+          </div>
+        </div>
+        <form class="search-wrap game-search" role="search" id="gameForm">
+          <button class="search-btn" type="submit" aria-label="بحث">⌕</button>
+          <input id="gameSearch" type="search" placeholder="ابحث عن لعبة..." aria-label="ابحث عن لعبة" autocomplete="off" enterkeyhint="search">
+          <button class="search-clear" type="button" aria-label="مسح البحث" hidden>×</button>
+        </form>
+        <div class="cards" id="gameList">
+          <article class="card game-card" data-search="geometry dash جيمتري داش روبتوب robtop platformer rhythm gd ايقاع منصات محرر مراحل demon ديمون">
+            <div class="game-top">
+              <img class="game-logo" src="geometry-dash-icon.webp" alt="أيقونة لعبة Geometry Dash" width="82" height="82" loading="lazy" decoding="async">
+              <div>
+                <h3>Geometry Dash</h3>
+                <p class="game-type">لعبة منصات وإيقاع</p>
+              </div>
+            </div>
+            <p class="game-description">
+              Geometry Dash لعبة منصات تعتمد على الإيقاع، أنشأها المطوّر السويدي Robert Topala المعروف باسم RobTop، وتنشرها شركته RobTop Games.
+              صدرت في 13 أغسطس 2013 على iOS وAndroid، ثم وصلت إلى Steam على الحاسوب في 22 ديسمبر 2014.
+              تتحكم في مكعب (أيقونة) ينطلق تلقائياً عبر المرحلة، ودورك الوحيد هو التوقيت: تضغط أو تنقر لتقفز أو تطير فوق العوائق مع نغمات الموسيقى.
+            </p>
+            <details class="more"><summary>التفاصيل الكاملة</summary>
+            <p class="game-description">
+              لا تتوقف الأيقونة أبداً، وأي اصطدام بشوكة أو جدار يعيدك إلى بداية المرحلة، لذلك تعتمد اللعبة على الحفظ والتكرار والدقة.
+              في وضع التمرين (Practice) تضع نقاط حفظ وتتدرّب على الأجزاء الصعبة، لكن إنهاء المرحلة بهذا الوضع لا يمنحك مكافآتها.
+              وتتزامن العوائق والمؤثرات البصرية مع موسيقى كل مرحلة.
+            </p>
+            <p class="game-description"><strong>أوضاع اللعب (تتغير داخل المرحلة الواحدة عبر البوابات):</strong></p>
+            <ul class="chapters">
+              <li><b>Cube</b> المكعب الأساسي، تقفز به فوق العوائق</li>
+              <li><b>Ship</b> سفينة تطير بالضغط المستمر وتهبط بتركه</li>
+              <li><b>Ball</b> كرة تقلب اتجاه الجاذبية بالضغط</li>
+              <li><b>UFO</b> طبق طائر يقفز في الهواء عدة مرات بالنقر المتكرر</li>
+              <li><b>Wave</b> موجة تتحرك بزاوية حادة صعوداً وهبوطاً</li>
+              <li><b>Robot</b> روبوت تتحكم بارتفاع قفزته بمدة الضغط</li>
+              <li><b>Spider</b> عنكبوت ينتقل فوراً بين الأرض والسقف</li>
+              <li><b>Swing Copter</b> طائرة تقلب اتجاهها مع كل نقرة، وأُضيفت في التحديث 2.2</li>
+            </ul>
+            <p class="game-description">
+              وتتنوع العناصر داخل المراحل: منصات وكرات قفز بألوان مختلفة لكل منها تأثير، وبوابات تغيّر الجاذبية والسرعة والحجم (Mini)،
+              ووضع الشخصيتين معاً (Dual)، وبوابات الانتقال الفوري، وأجسام متحركة.
+              وتُصنَّف المراحل بحسب الصعوبة من Easy وNormal وHard وHarder وInsane وصولاً إلى Demon، وهي الأصعب وتنقسم بدورها إلى مستويات.
+            </p>
+            <p class="game-description">
+              تضم اللعبة أكثر من 20 مرحلة رسمية تبدأ بـ Stereo Madness، وتمنحك النجوم والأوربس والماس والعملات السرية.
+              تفتح بها أيقونات وألواناً وأثراً لشخصيتك، كما تفتح إنجازات ومحتوى إضافياً.
+              ومنذ التحديث 2.2 صارت هناك مراحل يومية وأسبوعية ومهام وغيرها من الأحداث.
+            </p>
+            <p class="game-description">
+              أهم ما يميّزها محرّر المراحل. يمكنك بناء مرحلتك بنفسك من الأساس مع إضافة الموسيقى والتأثيرات والمشغّلات (Triggers)، ثم ترفعها للإنترنت ليلعبها الآخرون ويقيّموها.
+              وقد يختار RobTop بعض المراحل المميزة ويمنحها نجوماً. ولهذا تضم اللعبة ملايين المراحل التي صنعها لاعبون من حول العالم.
+            </p>
+            <p class="game-description">
+              <strong>التحديثات:</strong> أضاف التحديث 2.0 (أغسطس 2015) وضع الروبوت وعملات المستخدمين والملفات الشخصية، وأضاف 2.1 (يناير 2017) وضع العنكبوت.
+              أما التحديث 2.2 (ديسمبر 2023) فهو الأكبر منذ سنوات، وجلب وضع المنصات (Platformer) الذي تتحرك فيه يميناً ويساراً بحرية، ومرحلة Dash الجديدة، وعشرات المشغّلات الجديدة للمحرر، ثم تتابعت عليه تحديثات فرعية مثل 2.205 و2.207.
+            </p>
+            <p class="game-description">
+              تتوفر اللعبة على Steam وiOS وAndroid بسعر مدفوع، وتوجد نسخة Geometry Dash Lite مجانية بإعلانات ومحتوى أقل.
+              وصدرت منها أيضاً أجزاء جانبية: Meltdown وWorld وSubZero. تختلف الأسعار بين المتاجر، فراجع المتجر قبل الشراء.
+            </p>
+            </details>
+            <div class="project-meta">
+              <span class="chip">RobTop Games</span>
+              <span class="chip">موسيقى وإيقاع</span>
+              <span class="chip">محرر مراحل</span>
+              <span class="chip">8 أوضاع لعب</span>
+              <span class="chip">وضع المنصات 2.2</span>
+            </div>
+          </article>
+          <article class="card game-card" data-search="poppy playtime بوبي بلايتايم بوبي هاغي واغي huggy wuggy mob entertainment رعب horror grabpack playtime co">
+            <div class="game-top">
+              <img class="game-logo" src="poppy-playtime-icon.webp" alt="أيقونة لعبة Poppy Playtime" width="82" height="82" loading="lazy" decoding="async">
+              <div>
+                <h3>Poppy Playtime</h3>
+                <p class="game-type">لعبة رعب وألغاز بمنظور الشخص الأول</p>
+              </div>
+            </div>
+            <p class="game-description">
+              Poppy Playtime لعبة رعب ومغامرات تطوّرها وتنشرها شركة Mob Entertainment، وتُلعب بمنظور الشخص الأول.
+              تدور القصة داخل مصنع ألعاب مهجور تابع لشركة Playtime Co.، اختفى موظفوه قبل سنوات، وتعود إليه بصفتك موظفاً سابقاً
+              بعد أن تصلك رسالة غامضة تدعوك لاكتشاف ما حدث. هناك تتحول الألعاب التي كانت رمزاً للمرح إلى مخلوقات مرعبة تطاردك في ممرات المصنع.
+            </p>
+            <details class="more"><summary>التفاصيل الكاملة</summary>
+            <p class="game-description">
+              أسلوب اللعب يقوم على الاستكشاف وحلّ الألغاز والهروب من المطاردات، وليس على القتال.
+              أداتك الأساسية هي GrabPack، حقيبة ظهر بيدين قابلتين للمدّ تسحب بها الأشياء البعيدة وتوصّل الكهرباء وتفتح الأبواب،
+              ويُضاف إليها في الفصول التالية أنواع جديدة من الأيدي وقدرات إضافية. وتُروى القصة عبر الأشرطة المسجّلة والملاحظات المتناثرة في المصنع.
+              ومن أشهر شخصياتها بوبي، وهاغي واغي، وماما ليغ ليغز، وكات ناب، وكيسي ميسي، والبروتوتايب.
+            </p>
+            <p class="game-description"><strong>الفصول حتى الآن:</strong></p>
+            <ul class="chapters">
+              <li><b>Chapter 1</b> A Tight Squeeze — فصل البداية ويُعرّفك بهاغي واغي، وهو مجاني على المنصات الرئيسية <span class="when">2021</span></li>
+              <li><b>Chapter 2</b> Fly in a Web — يقدّم ماما ليغ ليغز ومنطقة Game Station <span class="when">2022</span></li>
+              <li><b>Chapter 3</b> Deep Sleep — يقدّم كات ناب والـ Smiling Critters <span class="when">يناير 2024</span></li>
+              <li><b>Chapter 4</b> Safe Haven — يتعمّق أكثر في أسرار المصنع <span class="when">يناير 2025</span></li>
+              <li><b>Chapter 5</b> Broken Things — تواجه فيه البروتوتايب، العقل المدبّر وراء الأحداث <span class="when">فبراير 2026</span></li>
+            </ul>
+            <p class="game-description">
+              تتوفر اللعبة على الحاسوب عبر Steam وEpic Games Store، وعلى PlayStation وXbox وNintendo Switch والجوال.
+              وصل الفصل الخامس إلى الحاسوب في 18 فبراير 2026، ثم إلى المنصات الأخرى في 27 مايو 2026.
+              تختلف الفصول في السعر والمنصة، فراجع المتجر قبل الشراء.
+            </p>
+            </details>
+            <div class="project-meta">
+              <span class="chip">Mob Entertainment</span>
+              <span class="chip">رعب</span>
+              <span class="chip">ألغاز</span>
+              <span class="chip">منظور الشخص الأول</span>
+              <span class="chip">5 فصول</span>
+            </div>
+          </article>
+        </div>
+        <div class="empty" id="noGames" role="status">لم يتم العثور على لعبة تطابق بحثك.</div>
+      </section>
+
+      <div class="about">شكراً لزيارتك! <strong>ترقّب المزيد من المشاريع والتحديثات قريباً.</strong> 💙</div>
+    
+      <section class="section" id="links">
+        <div class="section-head">
+          <div><div class="section-kicker">تحميل</div><h2 class="section-title">روابط الألعاب</h2><p class="section-desc">روابط رسمية من متجر Google Play، مرتبة لكل لعبة.</p></div>
+        </div>
+        <div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))">
+          <article class="card links-card">
+            <div class="game-top">
+              <img class="game-logo" src="geometry-dash-icon.webp" alt="" width="82" height="82" loading="lazy" decoding="async">
+              <div><h3>Geometry Dash</h3><p class="game-type">لعبة منصات وإيقاع</p></div>
+            </div>
+            <ul class="chapters link-list">
+              <li><b>اللعبة</b> <span class="ch-name">النسخة الكاملة</span><a class="play-btn" href="https://play.google.com/store/apps/details?id=com.robtopx.geometryjump" target="_blank" rel="noopener noreferrer">Google Play <span class="sr-only">— Geometry Dash (يفتح في نافذة جديدة)</span><span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </article>
+          <article class="card links-card">
+            <div class="game-top">
+              <img class="game-logo" src="poppy-playtime-icon.webp" alt="" width="82" height="82" loading="lazy" decoding="async">
+              <div><h3>Poppy Playtime</h3><p class="game-type">الفصول الخمسة بالترتيب</p></div>
+            </div>
+            <ul class="chapters link-list">
+              <li><b>Chapter 1</b> <span class="ch-name">A Tight Squeeze</span><a class="play-btn" href="https://play.google.com/store/apps/details?id=com.MOBGames.PoppyMobileChap1" target="_blank" rel="noopener noreferrer">Google Play <span class="sr-only">— الفصل 1 (يفتح في نافذة جديدة)</span><span aria-hidden="true">↗</span></a></li>
+              <li><b>Chapter 2</b> <span class="ch-name">Fly in a Web</span><a class="play-btn" href="https://play.google.com/store/apps/details?id=com.MOBGames.PoppyMobileChap2" target="_blank" rel="noopener noreferrer">Google Play <span class="sr-only">— الفصل 2 (يفتح في نافذة جديدة)</span><span aria-hidden="true">↗</span></a></li>
+              <li><b>Chapter 3</b> <span class="ch-name">Deep Sleep</span><a class="play-btn" href="https://play.google.com/store/apps/details?id=com.MobEntertainment.PoppyPlaytimeChapter3" target="_blank" rel="noopener noreferrer">Google Play <span class="sr-only">— الفصل 3 (يفتح في نافذة جديدة)</span><span aria-hidden="true">↗</span></a></li>
+              <li><b>Chapter 4</b> <span class="ch-name">Safe Haven</span><a class="play-btn" href="https://play.google.com/store/apps/details?id=com.mobentertainment.PoppyPlaytimeChapter4" target="_blank" rel="noopener noreferrer">Google Play <span class="sr-only">— الفصل 4 (يفتح في نافذة جديدة)</span><span aria-hidden="true">↗</span></a></li>
+              <li><b>Chapter 5</b> <span class="ch-name">Broken Things</span><a class="play-btn" href="https://play.google.com/store/apps/details?id=com.mobentertainment.PoppyPlaytimeChapter5" target="_blank" rel="noopener noreferrer">Google Play <span class="sr-only">— الفصل 5 (يفتح في نافذة جديدة)</span><span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </article>
+        </div>
+        <p class="muted links-note">نصيحة أمان: حمّل الألعاب من المتاجر الرسمية فقط، فالملفات المعدّلة أو المنسوخة من مواقع غير رسمية قد تحتوي على برمجيات ضارة وتخالف حقوق أصحاب اللعبة. قد تختلف الأسعار وتوفّر كل فصل حسب جهازك وبلدك.</p>
+      </section>
+    </main>
+    <footer id="copyright">
+      <div>© 2026 <span>Doey</span> — جميع الحقوق محفوظة للمحتوى الأصلي.</div>
+      <details class="legal">
+        <summary>إشعار حقوق الطبع والنشر وإخلاء المسؤولية</summary>
+        <ol>
+          <li><b>المحتوى الأصلي:</b> النصوص والتصميم والرسومات التي أنشأها Doey في هذا الموقع محفوظة لصاحبها. يُمنع نسخها أو إعادة نشرها أو تعديلها أو استخدامها تجارياً دون إذن مكتوب مسبق، مع مراعاة الاستثناءات التي يجيزها القانون كالاقتباس المحدود مع ذكر المصدر.</li>
+          <li><b>أعمال الغير:</b> أسماء الألعاب وشعاراتها وصورها وشخصياتها (ومنها Geometry Dash © RobTop Games AB، وPoppy Playtime © Mob Entertainment) هي ملك لأصحابها الأصليين، وتُعرض هنا لأغراض التعريف والتعليق فقط. تبقى كل الحقوق لهم.</li>
+          <li><b>عدم الانتماء:</b> هذا موقع شخصي غير ربحي، وليس رسمياً ولا تابعاً ولا مدعوماً من أي من الشركات المذكورة.</li>
+          <li><b>وصف الألعاب:</b> كُتب الوصف بصياغتي الخاصة اعتماداً على معلومات عامة، وقد تتغير تفاصيل الألعاب ومواعيدها ومنصاتها، فراجع المتاجر الرسمية للتأكد.</li>
+          <li><b>تعليقات الزوار:</b> كل تعليق يعبّر عن صاحبه وهو المسؤول عنه. أحتفظ بحق حذف أي تعليق مسيء أو مخالف أو منتهك لحقوق الغير دون إشعار.</li>
+          <li><b>طلبات الإزالة:</b> إن كنت صاحب حق وترى أن محتوى هنا يخالف حقوقك، راسلني عبر صفحتي على فيسبوك أو على ديسكورد (doey55_42625) وسأراجع الطلب وأتعامل معه سريعاً.</li>
+          <li><b>الروابط الخارجية:</b> لست مسؤولاً عن محتوى المواقع التي أرتبط بها أو سياساتها.</li>
+        </ol>
+      </details>
+      <div><button type="button" class="link" id="ownerBtn">دخول المالك</button></div>
+    </footer>
+  </div>
+  <dialog id="authDialog" aria-labelledby="authTitle">
+    <form id="authForm" novalidate>
+      <div class="d-head"><h2 id="authTitle">دخول المالك</h2><button type="button" id="authClose" class="auth-btn ghost" aria-label="إغلاق">×</button></div>
+      <label>البريد الإلكتروني<input id="a_email" type="email" autocomplete="email" dir="ltr" required></label>
+      <label>كلمة المرور<input id="a_password" type="password" autocomplete="current-password" dir="ltr" required></label>
+      <p id="authMsg" role="alert" class="muted"></p>
+      <button class="auth-btn primary" id="authSubmit" type="submit">دخول</button>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <button type="button" id="toTop" aria-label="العودة للأعلى" hidden>↑</button>
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="site.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
