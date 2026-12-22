@@ -48,12 +48,12 @@
     h1 { font-size:clamp(2.7rem,8vw,5.4rem); line-height:1.15; margin:22px 0 12px; font-weight:900; letter-spacing:0; }
     h1 .name { background:linear-gradient(90deg,#fff,#72d9ff 55%,#238bff); -webkit-background-clip:text; background-clip:text; color:transparent; }
     .intro { max-width:650px; margin:0 auto; color:var(--muted); font-size:1.05rem; line-height:2; }
-    .section { margin-top:74px; text-align:right; scroll-margin-top:20px; }
+    .section { margin-top:74px; text-align:start; scroll-margin-top:20px; }
     .section-head { display:flex; align-items:end; justify-content:space-between; gap:15px; margin-bottom:20px; }
     .section-kicker { color:#75d7ff; font-size:.85rem; font-weight:800; }
     h2.section-title { margin:3px 0 0; font-size:1.8rem; }
     .section-desc { color:var(--muted); font-size:.9rem; margin:5px 0 0; }
-    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; text-align:right; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; text-align:start; }
     .card { position:relative; overflow:hidden; padding:25px; min-height:220px; border-radius:24px; border:1px solid #8bcaff25; background:linear-gradient(145deg,#12325a99,#0a1d3acc); box-shadow:0 18px 50px #0003; transition:.25s ease; }
     .card:hover { transform:translateY(-6px); border-color:#58c5ff88; box-shadow:0 22px 55px #168cff25; }
     .card:before { content:""; position:absolute; width:140px; height:140px; border-radius:50%; background:var(--accent); filter:blur(65px); opacity:.17; top:-65px; left:-45px; pointer-events:none; }
@@ -181,7 +181,7 @@
     .more summary::after { content:"▾"; transition:transform .2s; }
     .more[open] summary::after { transform:rotate(180deg); }
     .more[open] summary { margin-bottom:14px; }
-    .legal { max-width:760px; margin:10px auto 0; text-align:right; }
+    .legal { max-width:760px; margin:10px auto 0; text-align:start; }
     .legal summary { cursor:pointer; text-align:center; color:#9cc9ff; font-weight:700; }
     .legal ol { margin:12px 0 0; padding-inline-start:22px; color:#8fa9c9; font-size:.78rem; line-height:2; }
     .legal li { margin-bottom:6px; } .legal b { color:#c5d9f2; }
@@ -202,6 +202,40 @@
     .play-btn:hover { filter:brightness(1.12); }
     .links-note { max-width:760px; margin-top:18px; line-height:1.9; }
     @media(max-width:560px) { .link-list li { flex-wrap:wrap; } .play-btn { margin-inline-start:0; } }
+  
+    .lang { display:flex; gap:4px; padding:3px; border-radius:12px; background:#ffffff10; border:1px solid #78bfff2a; }
+    .lang button { font:inherit; font-size:.8rem; font-weight:800; padding:6px 11px; border-radius:9px; border:0; background:transparent; color:#b9d3f2; cursor:pointer; }
+    .lang button[aria-pressed="true"] { background:linear-gradient(135deg,var(--blue),#2f6bff); color:#fff; }
+    .gallery-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr)); gap:14px; }
+    .gallery-item { padding:0; border:1px solid #78bfff2a; border-radius:18px; overflow:hidden; background:#0b2a4f99; cursor:zoom-in; display:block; aspect-ratio:1/1; }
+    .gallery-item img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s; }
+    .gallery-item:hover img { transform:scale(1.05); }
+    #lightbox { border:1px solid #78bfff40; border-radius:20px; background:#06142f; color:var(--text); padding:16px; max-width:min(94vw,900px); text-align:center; }
+    #lightbox::backdrop { background:#020a1ae6; }
+    #lightbox img { max-width:100%; max-height:75vh; border-radius:12px; }
+    #lbClose { position:absolute; top:8px; inset-inline-end:8px; z-index:2; background:#06142fcc; }
+    /* LTR (English / Spanish) adjustments */
+    [dir="ltr"] .search-btn { right:auto; left:5px; } [dir="ltr"] .search-clear { left:auto; right:8px; }
+    [dir="ltr"] .search-wrap input { padding:13px 44px 13px 50px; }
+    [dir="ltr"] .skip { right:auto; left:12px; } [dir="ltr"] #toTop { left:auto; right:18px; }
+    [dir="ltr"] .discord-note, [dir="ltr"] .legal { text-align:left; }
+    [dir="ltr"] .legal summary { text-align:center; }
+    @media(max-width:760px) { .lang { margin:0 auto; } }
+  
+    @media(max-width:760px) {
+      header { justify-content:space-between; gap:8px 10px; padding:10px 0; }
+      .brand { width:auto; justify-content:flex-start; }
+      .lang { order:2; margin:0; }
+      header nav { order:3; width:100%; display:flex; justify-content:flex-start; flex-wrap:nowrap; overflow-x:auto; white-space:nowrap; gap:4px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+      header nav::-webkit-scrollbar { display:none; }
+      header nav a { flex:none; padding:8px 13px; font-size:.9rem; }
+      .section { scroll-margin-top:110px; }
+    }
+  
+    .section-desc { line-height:1.8; }
+    .post-text { line-height:1.95; }
+    .game-card .game-description, .game-card .more > .game-description { max-width:78ch; }
+    .game-card .chapters { max-width:820px; }
   </style>
 </head>
 <body>
@@ -214,10 +248,16 @@
         <a href="#home">الرئيسية</a>
         <a href="#social">حساباتي</a>
         <a href="#posts">منشورات</a>
+        <a href="#gallery">معرض رسوماتي</a>
         <a href="#projects">مشاريعي</a>
         <a href="#games">الألعاب</a>
         <a href="#links">روابط الألعاب</a>
       </nav>
+      <div class="lang" role="group" aria-label="اللغة">
+        <button type="button" data-lang="ar" lang="ar">العربية</button>
+        <button type="button" data-lang="en" lang="en">English</button>
+        <button type="button" data-lang="es" lang="es">Español</button>
+      </div>
     </header>
 
     <main id="home" tabindex="-1">
@@ -282,6 +322,14 @@
             <p class="muted" id="backendNote" hidden>الإعجابات والتعليقات ستعمل بعد ربط الموقع بالخدمة (راجع SETUP-AR.txt).</p>
           </div>
         </article>
+      </section>
+
+      <section class="section" id="gallery">
+        <div class="section-head">
+          <div><div class="section-kicker">رسوماتي</div><h2 class="section-title">معرض رسوماتي</h2><p class="section-desc">أعمالي الفنية. اضغط على أي رسمة لتكبيرها.</p></div>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+        <p class="muted" id="galleryEmpty">سيتم نشر رسوماتي هنا قريباً 🎨</p>
       </section>
 
       <section class="section" id="projects">
@@ -492,11 +540,18 @@
       <button class="auth-btn primary" id="authSubmit" type="submit">دخول</button>
     </form>
   </dialog>
+  <dialog id="lightbox" aria-label="عرض الرسمة">
+    <button type="button" id="lbClose" class="auth-btn ghost" aria-label="إغلاق">×</button>
+    <img id="lbImg" alt="">
+    <p id="lbCap" class="muted"></p>
+  </dialog>
   <div id="toast" role="status" aria-live="polite"></div>
   <button type="button" id="toTop" aria-label="العودة للأعلى" hidden>↑</button>
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="site.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="gallery.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

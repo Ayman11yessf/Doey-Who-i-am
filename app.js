@@ -3,7 +3,8 @@
   const $ = id => document.getElementById(id);
   const cfg = window.DOEY_CONFIG || {};
   const configured = !!(cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase);
-  const fmt = new Intl.DateTimeFormat('ar', { dateStyle: 'medium', timeStyle: 'short' });
+  const T = s => (window.T ? window.T(s) : s);
+  const fmtDate = d => new Intl.DateTimeFormat(document.documentElement.lang || 'ar', { dateStyle: 'medium', timeStyle: 'short' }).format(d);
   const store = {
     get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -30,7 +31,7 @@
     $('likeBtn').setAttribute('aria-pressed', String(liked));
     $('likeBtn').querySelector('.heart').textContent = liked ? '♥' : '♡';
     $('likeBtn').classList.toggle('on', liked);
-    $('ownerBtn').textContent = owner ? 'خروج المالك' : 'دخول المالك';
+    $('ownerBtn').textContent = T(owner ? 'خروج المالك' : 'دخول المالك');
     $('commentName').hidden = owner;
     $('commentName').required = !owner;
   }
@@ -48,17 +49,17 @@
     const { data, error } = await sb.from('comments').select('id,user_id,author_name,body,created_at')
       .eq('post_id', POST_ID).order('created_at', { ascending: true }).limit(200);
     const ul = $('commentList'); ul.textContent = '';
-    if (error) { $('commentCount').textContent = 'تعذّر تحميل التعليقات'; return; }
-    $('commentCount').textContent = data.length + ' تعليق';
+    if (error) { $('commentCount').textContent = T('تعذّر تحميل التعليقات'); return; }
+    $('commentCount').textContent = data.length + ' ' + T('تعليق');
     data.forEach(c => {
       const li = document.createElement('li'); li.className = 'comment';
       const head = document.createElement('div'); head.className = 'c-head';
       const name = document.createElement('strong'); name.textContent = c.author_name;
-      const time = document.createElement('time'); time.textContent = fmt.format(new Date(c.created_at));
+      const time = document.createElement('time'); time.textContent = fmtDate(new Date(c.created_at));
       head.append(name, time);
       if (user && (user.id === c.user_id || owner)) {
-        const del = document.createElement('button'); del.type = 'button'; del.className = 'c-del'; del.textContent = 'حذف';
-        del.setAttribute('aria-label', 'حذف تعليق ' + c.author_name);
+        const del = document.createElement('button'); del.type = 'button'; del.className = 'c-del'; del.textContent = T('حذف');
+        del.setAttribute('aria-label', T('حذف تعليق') + ' ' + c.author_name);
         del.addEventListener('click', async () => { await sb.from('comments').delete().eq('id', c.id); loadComments(); });
         head.append(del);
       }
@@ -91,7 +92,7 @@
     let ok = await ensureSession();
     let error = null;
     if (ok) ({ error } = await sb.from('comments').insert({ post_id: POST_ID, body: text, author_name: name }));
-    $('commentError').textContent = (!ok || error) ? 'تعذّر النشر. جرّب اسماً آخر أو انتظر قليلاً (الحد 3 تعليقات في الدقيقة).' : '';
+    $('commentError').textContent = (!ok || error) ? T('تعذّر النشر. جرّب اسماً آخر أو انتظر قليلاً (الحد 3 تعليقات في الدقيقة).') : '';
     if (ok && !error) { store.set('doey_name', name); $('commentText').value = ''; await loadComments(); }
     $('commentSubmit').disabled = false;
   });
@@ -106,10 +107,11 @@
   form.addEventListener('submit', async e => {
     e.preventDefault(); msg.textContent = ''; $('authSubmit').disabled = true;
     const { error } = await sb.auth.signInWithPassword({ email: $('a_email').value.trim(), password: $('a_password').value });
-    if (error) msg.textContent = 'بيانات الدخول غير صحيحة.'; else { dlg.close(); form.reset(); }
+    if (error) msg.textContent = T('بيانات الدخول غير صحيحة.'); else { dlg.close(); form.reset(); }
     $('authSubmit').disabled = false;
   });
 
+  document.addEventListener('langchange', () => { renderUI(); loadComments(); });
   sb.auth.onAuthStateChange((event, session) => { setUser(session ? session.user : null); });
   sb.auth.getSession().then(({ data }) => setUser(data.session ? data.session.user : null));
 })();

@@ -1,3 +1,4 @@
+const T = s => (window.T ? window.T(s) : s);
 const copyButton = document.getElementById('copyDiscord');
     const status = document.getElementById('copyStatus');
     const USER = 'doey55_42625';
@@ -18,7 +19,7 @@ const copyButton = document.getElementById('copyDiscord');
     }
     copyButton.addEventListener('click', async () => {
       const ok = await copyText(USER);
-      status.textContent = ok ? 'تم نسخ اسم المستخدم ✓' : 'تعذّر النسخ، اسم المستخدم: ' + USER;
+      status.textContent = ok ? T('تم نسخ اسم المستخدم ✓') : T('تعذّر النسخ، اسم المستخدم:') + ' ' + USER;
       clearTimeout(timer);
       timer = setTimeout(() => status.textContent = USER, 2500);
     });
@@ -75,7 +76,7 @@ const copyButton = document.getElementById('copyDiscord');
   if (share) share.addEventListener('click', async () => {
     const url = location.origin + location.pathname + '#posts';
     try { if (navigator.share) { await navigator.share({ title: 'Doey', url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
-    try { await navigator.clipboard.writeText(url); showToast('تم نسخ رابط المنشور ✓'); } catch (e) { showToast(url); }
+    try { await navigator.clipboard.writeText(url); showToast(T('تم نسخ رابط المنشور ✓')); } catch (e) { showToast(url); }
   });
   // copyright link in footer opens the notice
   if (location.hash === '#copyright') { const d = document.querySelector('.legal'); if (d) d.open = true; }
