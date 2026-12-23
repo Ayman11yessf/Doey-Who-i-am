@@ -15,7 +15,9 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Doey | الموقع الرسمي">
   <meta property="og:description" content="تابع حساباتي واكتشف مشاريعي في Geometry Dash.">
-  <meta property="og:image" content="geometry-dash-icon.webp">
+  <meta property="og:image" content="https://ayman11yessf.github.io/Doey-Who-i-am/geometry-dash-icon.webp">
+  <meta property="og:url" content="https://ayman11yessf.github.io/Doey-Who-i-am/">
+  <link rel="canonical" href="https://ayman11yessf.github.io/Doey-Who-i-am/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23bfe6ff'/%3E%3Cellipse cx='16' cy='25' rx='13' ry='4.2' fill='%230a2f73'/%3E%3Cpath d='M8.5 24.5V9.5c0-1.7 1.4-3 3-3h9c1.6 0 3 1.3 3 3v15c-2 1.1-4.6 1.7-7.5 1.7s-5.5-.6-7.5-1.7z' fill='%2312408f'/%3E%3Cpath d='M8.5 20.6c2 1.1 4.6 1.7 7.5 1.7s5.5-.6 7.5-1.7v-3.2c-2 1.1-4.6 1.7-7.5 1.7s-5.5-.6-7.5-1.7z' fill='%232b6fd6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -222,7 +224,7 @@
     [dir="ltr"] .legal summary { text-align:center; }
     @media(max-width:760px) { .lang { margin:0 auto; } }
   
-    @media(max-width:760px) {
+    @media(max-width:1100px) {
       header { justify-content:space-between; gap:8px 10px; padding:10px 0; }
       .brand { width:auto; justify-content:flex-start; }
       .lang { order:2; margin:0; }
@@ -236,11 +238,83 @@
     .post-text { line-height:1.95; }
     .game-card .game-description, .game-card .more > .game-description { max-width:78ch; }
     .game-card .chapters { max-width:820px; }
+      @media(max-width:560px) { .gallery-grid { grid-template-columns:repeat(2,1fr); gap:10px; } }
+  
+    .changelog { display:grid; gap:14px; max-width:760px; }
+    .log-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin-bottom:12px; }
+    .log-head h3 { margin:0; font-size:1.1rem; }
+    .log-head time { margin-inline-start:auto; }
+    .log-items, .vote-list { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+    .log-items li { display:flex; gap:10px; align-items:flex-start; line-height:1.8; color:#c5d9f2; font-size:.95rem; }
+    .badge { flex:none; padding:2px 10px; border-radius:999px; font-size:.75rem; font-weight:800; margin-top:3px; background:#ffffff14; color:#cfe3ff; }
+    .badge.new { background:#1fae6a33; color:#7ff0b4; } .badge.improved { background:#168cff33; color:#8fd0ff; }
+    .badge.changed { background:#ffb02e33; color:#ffd68a; } .badge.latest { background:linear-gradient(135deg,var(--blue),#2f6bff); color:#fff; }
+    .vote-list { max-width:760px; margin-top:12px; }
+    .vote-row { padding:14px 16px; border-radius:16px; border:1px solid #78bfff2a; background:#0b2a4f99; display:grid; gap:8px; }
+    .vote-row.on { border-color:#75d7ff88; }
+    .vote-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .vote-name { font-weight:700; line-height:1.6; }
+    .vote-btn { flex:none; padding:7px 14px; font-size:.82rem; }
+    .vote-bar { height:8px; border-radius:99px; background:#ffffff14; overflow:hidden; }
+    .vote-fill { height:100%; border-radius:99px; background:linear-gradient(90deg,var(--blue),var(--cyan)); transition:width .4s; }
+    .vote-count { font-size:.8rem; }
+      /* ===== Visual refresh: richer background, softer lights, glassy surfaces ===== */
+    :root { --muted:#b4c7e3; --violet:#7a8cff; --warm:#ff8a3d; }
+    html { scrollbar-color:#2b6fd6 #06142f; }
+    ::selection { background:#168cff66; color:#fff; }
+    body { background:#030a1c; }
+    body::before { content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+      background:radial-gradient(60% 45% at 12% 8%,#14479a66 0,transparent 70%),
+                 radial-gradient(55% 45% at 92% 28%,#7a8cff26 0,transparent 70%),
+                 radial-gradient(60% 50% at 85% 92%,#0a6fb866 0,transparent 70%),
+                 radial-gradient(45% 35% at 8% 88%,#ff8a3d1a 0,transparent 70%),
+                 linear-gradient(160deg,#030a1c 0%,#061a3b 50%,#040f26 100%); }
+    body::after { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.55;
+      background-image:radial-gradient(#9fd3ff2e 1px,transparent 1.2px); background-size:30px 30px;
+      -webkit-mask-image:radial-gradient(ellipse at 50% 18%,#000 0,transparent 72%); mask-image:radial-gradient(ellipse at 50% 18%,#000 0,transparent 72%); }
+    .glow { filter:blur(110px); opacity:.26; will-change:transform; }
+    .g1 { width:320px; height:320px; background:#1b8fff; top:6%; right:-120px; animation:drift 22s ease-in-out infinite; }
+    .g2 { width:300px; height:300px; background:#19d3ff; bottom:2%; left:-130px; animation:drift 26s ease-in-out infinite reverse; }
+    .g3 { width:240px; height:240px; background:var(--violet); top:46%; left:42%; opacity:.14; animation:drift 30s ease-in-out infinite; }
+    @keyframes drift { 0%,100% { transform:translate3d(0,0,0) scale(1); } 50% { transform:translate3d(36px,-46px,0) scale(1.1); } }
+    @keyframes pulse { 0%,100% { box-shadow:0 0 10px #4ce2ff; } 50% { box-shadow:0 0 20px #4ce2ff,0 0 34px #4ce2ff66; } }
+    .dot { animation:pulse 2.6s ease-in-out infinite; }
+    header { border-bottom-color:#8bcaff22; box-shadow:0 10px 40px #0000002e; }
+    .brand-mark { box-shadow:0 0 0 1px #ffffff40 inset,0 8px 30px #168cff66,0 0 24px #49d7ff40; }
+    nav a { transition:background .2s,color .2s; }
+    nav a[aria-current="true"] { background:linear-gradient(135deg,#168cff30,#49d7ff1c); box-shadow:0 0 0 1px #49d7ff44 inset,0 4px 18px #168cff30; color:#fff; }
+    h1 .name { filter:drop-shadow(0 0 26px #238bff77); }
+    .eyebrow { background:linear-gradient(135deg,#0e3d6dcc,#0a2850aa); box-shadow:0 0 28px #168cff22; }
+    .section-kicker { display:inline-flex; align-items:center; gap:9px; }
+    .section-kicker::before { content:""; width:20px; height:3px; border-radius:3px; background:linear-gradient(90deg,var(--cyan),#168cff00); box-shadow:0 0 10px var(--cyan); }
+    h2.section-title { background:linear-gradient(180deg,#fff 30%,#b9dcff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .card, .post, .vote-row, .comment { backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+    .card, .post { background:linear-gradient(150deg,#143a6aa6,#0a1f3fd9 70%); border-color:#8bcaff2e; box-shadow:0 1px 0 #ffffff14 inset,0 20px 50px #0000004d; }
+    .card:hover { border-color:#58c5ffaa; box-shadow:0 1px 0 #ffffff1c inset,0 0 0 1px #49d7ff33,0 26px 60px #168cff33; }
+    .card:before { opacity:.24; }
+    .action, .play-btn, .auth-btn:not(.ghost) { background:linear-gradient(100deg,#1580f0,#27c5f2); box-shadow:0 6px 22px #168cff55,0 1px 0 #ffffff40 inset; transition:transform .2s,box-shadow .2s,filter .2s; }
+    .action:hover, .play-btn:hover, .auth-btn:not(.ghost):hover { transform:translateY(-2px); box-shadow:0 10px 30px #168cff77,0 1px 0 #ffffff50 inset; filter:brightness(1.08); }
+    .search-wrap input { background:#07193a99; backdrop-filter:blur(8px); }
+    .search-wrap input:focus { box-shadow:0 0 0 3px #168cff33,0 0 24px #168cff33; }
+    .chip { background:#0f3a6a88; border-color:#5fb8ff3d; }
+    .vote-fill { box-shadow:0 0 14px #49d7ff88; }
+    .gallery-item { box-shadow:0 12px 34px #00000055; transition:transform .25s,box-shadow .25s,border-color .25s; }
+    .gallery-item:hover { transform:translateY(-4px); border-color:#58c5ff99; box-shadow:0 18px 44px #168cff44; }
+    footer { border-top:1px solid #8bcaff1a; padding-top:22px; }
+    @media(prefers-reduced-motion:reduce) { .glow, .dot { animation:none; } }
+    @media(max-width:760px) { .glow { filter:blur(80px); opacity:.22; } body::after { background-size:24px 24px; } }
+      @media(min-width:1101px) {
+      header { flex-wrap:nowrap; gap:10px; }
+      header nav { flex-wrap:nowrap; gap:2px; padding:0; }
+      header nav a { padding:7px 9px; font-size:.82rem; white-space:nowrap; }
+      .lang button { padding:5px 9px; font-size:.74rem; }
+      .brand { font-size:1.1rem; }
+    }
   </style>
 </head>
 <body>
   <a class="skip" href="#home">تخطَّ إلى المحتوى</a>
-  <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
+  <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div><div class="glow g3" aria-hidden="true"></div>
   <div class="wrap">
     <header>
       <div class="brand"><div class="brand-mark"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><ellipse cx="16" cy="25" rx="13" ry="4.2" fill="#0a2f73"/><path d="M8.5 24.5V9.5c0-1.7 1.4-3 3-3h9c1.6 0 3 1.3 3 3v15c-2 1.1-4.6 1.7-7.5 1.7s-5.5-.6-7.5-1.7z" fill="#12408f"/><path d="M8.5 20.6c2 1.1 4.6 1.7 7.5 1.7s5.5-.6 7.5-1.7v-3.2c-2 1.1-4.6 1.7-7.5 1.7s-5.5-.6-7.5-1.7z" fill="#2b6fd6"/><ellipse cx="16" cy="6.8" rx="6.5" ry="1.4" fill="#0e3a82"/></svg></div><span>DOEY</span></div>
@@ -252,6 +326,8 @@
         <a href="#projects">مشاريعي</a>
         <a href="#games">الألعاب</a>
         <a href="#links">روابط الألعاب</a>
+        <a href="#whatsnew">ما الجديد؟</a>
+        <a href="#vote">تصويت التحديثات</a>
       </nav>
       <div class="lang" role="group" aria-label="اللغة">
         <button type="button" data-lang="ar" lang="ar">العربية</button>
@@ -513,6 +589,22 @@
         </div>
         <p class="muted links-note">نصيحة أمان: حمّل الألعاب من المتاجر الرسمية فقط، فالملفات المعدّلة أو المنسوخة من مواقع غير رسمية قد تحتوي على برمجيات ضارة وتخالف حقوق أصحاب اللعبة. قد تختلف الأسعار وتوفّر كل فصل حسب جهازك وبلدك.</p>
       </section>
+    
+      <section class="section" id="whatsnew">
+        <div class="section-head">
+          <div><div class="section-kicker">التحديثات</div><h2 class="section-title">ما الجديد؟</h2><p class="section-desc">ما أُضيف وما تحسّن وما تغيّر في الموقع مع كل تحديث.</p></div>
+        </div>
+        <div class="changelog" id="changelogList"></div>
+      </section>
+
+      <section class="section" id="vote">
+        <div class="section-head">
+          <div><div class="section-kicker">شاركني القرار</div><h2 class="section-title">تصويت للتحديثات القادمة للموقع</h2><p class="section-desc">اختر حتى 3 أفكار تريد أن أضيفها لاحقاً. الأكثر تصويتاً يُنفَّذ أولاً.</p></div>
+        </div>
+        <p class="muted" id="voteStatus" role="status"></p>
+        <ul class="vote-list" id="voteList"></ul>
+        <p class="muted" id="voteNote" hidden>سيعمل التصويت بعد ربط الموقع بالخدمة.</p>
+      </section>
     </main>
     <footer id="copyright">
       <div>© 2026 <span>Doey</span> — جميع الحقوق محفوظة للمحتوى الأصلي.</div>
@@ -553,5 +645,6 @@
   <script src="i18n.js" defer></script>
   <script src="gallery.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="updates.js" defer></script>
 </body>
 </html>

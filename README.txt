@@ -1,2 +1,2 @@
-DOEY Website V20 - GitHub Pages upload
+DOEY Website V23 - GitHub Pages upload
 Extract this ZIP, then upload index.html and geometry-dash-icon.webp to the root of your GitHub repository.

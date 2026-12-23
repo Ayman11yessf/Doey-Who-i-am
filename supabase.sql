@@ -73,3 +73,34 @@ end $$;
 drop trigger if exists comments_bi on public.comments;
 create trigger comments_bi before insert on public.comments
 for each row execute function public.comments_before_insert();
+
+-- التصويت للتحديثات القادمة (حد أقصى 3 أصوات لكل زائر)
+create table if not exists public.update_votes (
+  option_id text not null check (option_id ~ '^[a-z0-9-]{1,64}$'),
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (option_id, user_id)
+);
+alter table public.update_votes enable row level security;
+drop policy if exists votes_select_own on public.update_votes;
+drop policy if exists votes_insert_own on public.update_votes;
+drop policy if exists votes_delete_own on public.update_votes;
+create policy votes_select_own on public.update_votes for select to authenticated using (user_id = auth.uid());
+create policy votes_insert_own on public.update_votes for insert to authenticated with check (user_id = auth.uid());
+create policy votes_delete_own on public.update_votes for delete to authenticated using (user_id = auth.uid());
+grant select, insert, delete on public.update_votes to authenticated;
+create or replace function public.vote_counts() returns table(option_id text, votes integer)
+language sql stable security definer set search_path = public as $$
+  select v.option_id, count(*)::int from public.update_votes v group by v.option_id
+$$;
+grant execute on function public.vote_counts() to anon, authenticated;
+create or replace function public.votes_before_insert() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  new.user_id := auth.uid();
+  if (select count(*) from public.update_votes where user_id = new.user_id) >= 3 then raise exception 'max votes'; end if;
+  return new;
+end $$;
+revoke execute on function public.votes_before_insert() from public, anon, authenticated;
+drop trigger if exists votes_bi on public.update_votes;
+create trigger votes_bi before insert on public.update_votes for each row execute function public.votes_before_insert();

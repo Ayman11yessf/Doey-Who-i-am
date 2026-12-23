@@ -19,6 +19,7 @@
   }
   sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey,
     { auth: { persistSession: true, autoRefreshToken: true } });
+  window.DOEY_API = { sb, ensureSession: () => ensureSession(), user: () => user };
 
   // جلسة مجهولة صامتة تُنشأ عند أول إعجاب أو تعليق فقط (بدون أي شاشة دخول)
   async function ensureSession() {
