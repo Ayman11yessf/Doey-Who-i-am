@@ -104,3 +104,13 @@ end $$;
 revoke execute on function public.votes_before_insert() from public, anon, authenticated;
 drop trigger if exists votes_bi on public.update_votes;
 create trigger votes_bi before insert on public.update_votes for each row execute function public.votes_before_insert();
+
+-- ردود التعليقات (مستوى واحد) وعدّاد الإعجابات لكل المنشورات
+alter table public.comments add column if not exists parent_id bigint references public.comments(id) on delete cascade;
+create index if not exists comments_parent_idx on public.comments (parent_id);
+create or replace function public.like_counts() returns table(post_id text, likes integer)
+language sql stable security definer set search_path = public as $$
+  select l.post_id, count(*)::int from public.post_likes l group by l.post_id
+$$;
+grant execute on function public.like_counts() to anon, authenticated;
+-- (دالة comments_before_insert المحدّثة تتحقق من الأب وتجعل كل الردود تحت التعليق الأصلي)

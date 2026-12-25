@@ -334,6 +334,26 @@ header { flex-wrap:nowrap; gap:8px; padding:8px 0; }
 .brand span:not(.brand-mark) { display:none; }
 .lang button { padding:5px 6px; font-size:.68rem; }
 }
+.post + .post { margin-top:18px; }
+.post-source.site svg { width:20px; height:20px; fill:#2b6fd6; }
+.post-source.site svg ellipse { fill:#0a2f73; } .post-source.site b { color:#9cc9ff; }
+.post-source time { margin-inline-start:auto; font-size:.8rem; }
+.post-actions { flex-wrap:wrap; }
+.share-wrap { position:relative; }
+.share-menu { position:absolute; top:calc(100% + 8px); inset-inline-start:0; z-index:15; min-width:220px; max-width:min(280px,86vw); padding:8px; border-radius:16px; background:#071a3b; border:1px solid #78bfff40; box-shadow:0 20px 50px #000a; display:grid; gap:2px; }
+.share-menu[hidden] { display:none; }
+.share-menu a, .share-menu button { display:flex; align-items:center; gap:10px; padding:11px 12px; border-radius:10px; border:0; background:transparent; color:#e6f1ff; font:inherit; font-size:.92rem; text-align:start; cursor:pointer; text-decoration:none; width:100%; }
+.share-menu a:hover, .share-menu button:hover, .share-menu a:focus-visible, .share-menu button:focus-visible { background:#168cff2a; }
+.comment-head-row { display:flex; gap:10px; align-items:center; }
+.reply-btn { font:inherit; font-size:.8rem; background:none; border:0; color:#8fcfff; cursor:pointer; padding:0; }
+.reply-btn:hover { text-decoration:underline; }
+.replies { list-style:none; margin:10px 0 0; padding:0 12px 0 0; padding-inline:12px 0; display:grid; gap:8px; border-inline-start:2px solid #78bfff33; }
+.replies .comment { background:#0a2347aa; }
+.reply-banner { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 12px; border-radius:12px; background:#168cff22; border:1px solid #49d7ff44; font-size:.88rem; }
+.reply-banner[hidden] { display:none; }
+.comment-form { margin-top:14px; display:grid; gap:8px; }
+.comment-form textarea, .comment-form input { font:inherit; width:100%; padding:11px 14px; border-radius:12px; border:1px solid #78bfff33; background:#0a1d3acc; color:var(--text); }
+.comment-form input[hidden] { display:none; }
 </style>
 </head>
 <body>
@@ -394,7 +414,7 @@ header { flex-wrap:nowrap; gap:8px; padding:8px 0; }
         <div class="section-head">
           <div><div class="section-kicker">آخر الأخبار</div><h2 class="section-title">منشورات</h2><p class="section-desc">منشوراتي المهمة من صفحاتي.</p></div>
         </div>
-        <article class="post">
+        <article class="post" id="post-pinned" data-post="pinned-2026-12-18">
           <p class="post-text">📌 منشور مثبث جديد لتعريف عن نفسي 📌
 انا دوي ✨ ( شخصية من عالم بوبي بلايتايم ) ✨
 رسام موهوب (في طور التطور ) ✨
@@ -406,23 +426,17 @@ header { flex-wrap:nowrap; gap:8px; padding:8px 0; }
             <span>منشور من</span>
             <a href="https://www.facebook.com/ayman11xd108" target="_blank" rel="noopener noreferrer">فيسبوك <span class="sr-only">(يفتح في نافذة جديدة)</span></a>
           </div>
-          <div class="post-actions">
-            <button type="button" class="like-btn" id="likeBtn" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span> إعجاب <span id="likeCount">0</span></button>
-            <button type="button" class="like-btn" id="shareBtn">↗ مشاركة</button>
-            <span class="muted" id="commentCount">0 تعليق</span>
-          </div>
-          <div class="comments">
-            <ul id="commentList" class="comment-list"></ul>
-            <form id="commentForm">
-              <label class="sr-only" for="commentText">اكتب تعليقاً</label>
-              <label class="sr-only" for="commentName">اسمك</label>
-              <input id="commentName" type="text" maxlength="20" required placeholder="اسمك (يظهر مع تعليقك)" autocomplete="nickname">
-              <textarea id="commentText" maxlength="500" rows="3" required placeholder="اكتب تعليقاً..."></textarea>
-              <div class="c-row"><span class="muted" id="commentError" role="alert"></span><button class="auth-btn" id="commentSubmit" type="submit">نشر التعليق</button></div>
-            </form>
-            <p class="muted" id="backendNote" hidden>الإعجابات والتعليقات ستعمل بعد ربط الموقع بالخدمة (راجع SETUP-AR.txt).</p>
+        </article>
+        <article class="post" id="post-relax-day3" data-post="relax-day3-exams">
+          <p class="post-text">اليوم الثالث من مرحلة Relax راح يتأجل الى ان انهي كل امتحاناتي و اعذروني اذ سحبت كله من الإمتحانات 👀✨</p>
+          <div class="post-source site">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="25" rx="13" ry="4.2"/><path d="M8.5 24.5V9.5c0-1.7 1.4-3 3-3h9c1.6 0 3 1.3 3 3v15c-2 1.1-4.6 1.7-7.5 1.7s-5.5-.6-7.5-1.7z"/></svg>
+            <span>منشور من</span>
+            <b>الموقع نفسه</b>
+            <time datetime="2026-12-23">23/12/2026</time>
           </div>
         </article>
+        <p class="muted" id="backendNote" hidden>الإعجابات والتعليقات ستعمل بعد ربط الموقع بالخدمة (راجع SETUP-AR.txt).</p>
       </section>
 
       <section class="section" id="gallery">
@@ -576,6 +590,55 @@ header { flex-wrap:nowrap; gap:8px; padding:8px 0; }
               <span class="chip">ألغاز</span>
               <span class="chip">منظور الشخص الأول</span>
               <span class="chip">5 فصول</span>
+            </div>
+          </article>
+        
+          <article class="card game-card" data-search="blood strike بلود سترايك netease نتيز fps باتل رويال battle royale اطلاق نار shooter">
+            <div class="game-top">
+              <img class="game-logo" src="blood-strike-icon.webp" alt="أيقونة لعبة Blood Strike" width="82" height="82" loading="lazy" decoding="async">
+              <div>
+                <h3>Blood Strike</h3>
+                <p class="game-type">لعبة إطلاق نار وباتل رويال للجوال</p>
+              </div>
+            </div>
+            <p class="game-description">Blood Strike لعبة إطلاق نار من منظور الشخص الأول بنظام الباتل رويال، تطوّرها وتنشرها شركة NetEase Games، وهي مجانية (Free-to-play) مع مشتريات داخلية. صدرت عام 2023 على أندرويد وiOS، وتتوفر أيضاً نسخة تجريبية (Beta) على الحاسوب. صُمّمت للجوال أولاً، وتعمل بسلاسة حتى على الأجهزة المتواضعة التي ذاكرتها 2 جيجابايت.</p>
+            <details class="more"><summary>التفاصيل الكاملة</summary>
+            <p class="game-description">تدور المعارك بين لاعبين حقيقيين. تختار شخصيتك من «الستريكرز» (Strikers)، ولكل شخصية قدرة خاصة تغيّر أسلوب لعبك، ثم تنزل إلى الخريطة وتجمع الأسلحة وتواجه الخصوم، ويمكنك تخصيص السلاح بالملحقات. وتستطيع تكوين فريق (Squad) مع أصدقائك بسهولة والدخول معاً في المعارك.</p>
+            <p class="game-description"><strong>أنماط اللعب:</strong></p>
+            <ul class="chapters"><li>Battle Royale — تنزل مع الجميع إلى خريطة كبيرة ويفوز آخر لاعب أو فريق يبقى حياً</li><li>Squad Fight — مواجهات سريعة بين فرق صغيرة</li><li>Hot Zone — مواجهات حول منطقة ساخنة في الخريطة</li></ul>
+            <p class="game-description">بعد الإطلاق أُضيفت أنماط وأحداث جديدة بشكل دوري، مثل Payday Rumble وBlock Strike بتصميم البكسل، وتعاونات مع مسلسلات أنمي مثل Attack on Titan وBLEACH وOne Punch Man. ووصل عدد لاعبيها إلى نحو 100 مليون حول العالم.</p>
+            <p class="game-description">للعامة: اللعبة سهلة البداية، فبعد تدريب قصير تختار النمط الذي يعجبك. وهي مناسبة لعمر 12 سنة فصاعداً بحسب App Store، وتحتوي على عنف قتالي ومشتريات داخلية، فيُفضّل أن يراقب الأهل أبناءهم.</p>
+            </details>
+            <div class="project-meta">
+              <span class="chip">NetEase Games</span>
+              <span class="chip">FPS</span>
+              <span class="chip">باتل رويال</span>
+              <span class="chip">مجانية</span>
+              <span class="chip">جوال وPC (Beta)</span>
+            </div>
+          </article>
+          <article class="card game-card" data-search="payback 2 باي باك battle sandbox apex designs gta ساندبوكس عالم مفتوح اكشن سيارات">
+            <div class="game-top">
+              <img class="game-logo" src="payback-icon.webp" alt="أيقونة لعبة Payback 2" width="82" height="82" loading="lazy" decoding="async">
+              <div>
+                <h3>Payback 2</h3>
+                <p class="game-type">لعبة أكشن وعالم مفتوح بمنظور الشخص الثالث</p>
+              </div>
+            </div>
+            <p class="game-description">Payback 2 (The Battle Sandbox) لعبة أكشن للجوال تُلعب بمنظور الشخص الثالث، من تطوير ونشر شركة Apex Designs، وهي الجزء الثاني من لعبة Payback الصادرة عام 2001. صدرت على iOS في 4 أكتوبر 2012 وصارت مجانية عام 2013، ثم وصلت إلى أندرويد في 10 أكتوبر 2014.</p>
+            <details class="more"><summary>التفاصيل الكاملة</summary>
+            <p class="game-description">فكرتها قريبة من ألعاب «الساندبوكس» ذات الطابع الإجرامي: تتنقل في المدن مشياً أو بالسيارات والمروحيات، وتخوض مهمات ومعارك داخل مراحل قصيرة مليئة بالحركة. وفي الجزء الثاني زاد التركيز على اللعب الجماعي أكثر من الأول الذي كان فردياً فقط.</p>
+            <p class="game-description"><strong>ماذا تقدّم اللعبة:</strong></p>
+            <ul class="chapters"><li>سبع مدن وتسعة أنماط لعب</li><li>عشرات المركبات وأسلحة متنوعة</li><li>حملة فردية مقسّمة إلى حلقات (Episodes) يُفتح بعضها بالشراء</li><li>أونلاين: Team Deathmatch والاستيلاء على الراية (Capture the Swag) مع لوائح متصدرين وسيرفرات للاختيار</li><li>وضع مخصّص (Custom Mode) تصنع فيه فعالياتك بأي مزيج من المدن والأنماط والأسلحة والمركبات، ويُفتح بالشراء</li></ul>
+            <p class="game-description">تلقت اللعبة تحديثاً كبيراً لتحسين الرسوميات في مايو 2015، ونالت اهتماماً من مواقع مثل Kotaku وThe Guardian.</p>
+            <p class="game-description">للعامة: اللعبة مجانية مع مشتريات داخلية (عملات وإزالة الإعلانات وفتح الحلقات)، وهي مناسبة لعمر 12 سنة فصاعداً بحسب App Store، وفيها عنف خفيف ومواضيع إيحائية قليلة.</p>
+            </details>
+            <div class="project-meta">
+              <span class="chip">Apex Designs</span>
+              <span class="chip">أكشن</span>
+              <span class="chip">عالم مفتوح</span>
+              <span class="chip">أونلاين</span>
+              <span class="chip">مجانية</span>
             </div>
           </article>
         </div>
