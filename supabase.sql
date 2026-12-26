@@ -114,3 +114,6 @@ language sql stable security definer set search_path = public as $$
 $$;
 grant execute on function public.like_counts() to anon, authenticated;
 -- (دالة comments_before_insert المحدّثة تتحقق من الأب وتجعل كل الردود تحت التعليق الأصلي)
+
+-- الحسابات والإشعارات وإعجاب التعليقات (طُبّقت على المشروع عبر migration: profiles_comment_likes_notifications)
+-- الجداول: profiles, comment_likes, notifications + عمود comments.reply_to + مجلد تخزين avatars بسياسات خاصة بكل عضو.

@@ -1,0 +1,19 @@
+تفعيل تسجيل الدخول بـ Google (مرة واحدة، مجاناً)
+
+أولاً: في Google Cloud
+1) ادخل console.cloud.google.com وأنشئ مشروعاً جديداً.
+2) APIs & Services ← OAuth consent screen: اختر External، اكتب اسم التطبيق (Doey) وبريد الدعم، واحفظ.
+3) APIs & Services ← Credentials ← Create credentials ← OAuth client ID ← نوع التطبيق Web application.
+   - Authorized JavaScript origins:  https://ayman11yessf.github.io
+   - Authorized redirect URIs:       https://uewwsqujnrpigxovnzmy.supabase.co/auth/v1/callback
+4) انسخ Client ID وClient Secret (السر لا تضعه في الموقع ولا ترسله لأحد).
+5) في OAuth consent screen اضغط Publish app حتى يستطيع أي شخص الدخول (وإلا يدخل المختبرون فقط).
+
+ثانياً: في Supabase
+1) Authentication ← Sign In / Providers ← Google: فعّله والصق Client ID وSecret ثم Save.
+2) Authentication ← URL Configuration:
+   - Site URL:      https://ayman11yessf.github.io/Doey-Who-i-am/
+   - Redirect URLs: https://ayman11yessf.github.io/Doey-Who-i-am/
+3) Authentication ← Sign In / Providers ← User Signups: فعّل "Allow manual linking" (يربط تعليقات الزائر القديمة بحسابه بعد الدخول).
+
+بعد ذلك يعمل زر "تسجيل الدخول بـ Google" في أيقونة الحساب أعلى الصفحة.
