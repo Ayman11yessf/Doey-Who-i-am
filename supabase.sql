@@ -117,3 +117,9 @@ grant execute on function public.like_counts() to anon, authenticated;
 
 -- الحسابات والإشعارات وإعجاب التعليقات (طُبّقت على المشروع عبر migration: profiles_comment_likes_notifications)
 -- الجداول: profiles, comment_likes, notifications + عمود comments.reply_to + مجلد تخزين avatars بسياسات خاصة بكل عضو.
+
+-- غرف المشاهدة والأصدقاء (طُبّقت على المشروع عبر migration: watch_rooms_and_friends)
+-- الجداول: friendships, rooms, room_members, room_join_fails
+-- الدوال: create_room, find_rooms, friend_rooms, join_room, leave_room, set_room_video, touch_room,
+--         send_friend_request, respond_friend_request, list_friends, is_room_member, my_display_name
+-- Realtime: سياستا room_channel_read / room_channel_write على realtime.messages (لا يدخل القناة إلا أعضاء الغرفة)
