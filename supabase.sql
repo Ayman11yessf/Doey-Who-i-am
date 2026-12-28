@@ -123,3 +123,7 @@ grant execute on function public.like_counts() to anon, authenticated;
 -- الدوال: create_room, find_rooms, friend_rooms, join_room, leave_room, set_room_video, touch_room,
 --         send_friend_request, respond_friend_request, list_friends, is_room_member, my_display_name
 -- Realtime: سياستا room_channel_read / room_channel_write على realtime.messages (لا يدخل القناة إلا أعضاء الغرفة)
+
+-- ملفات شخصية للجميع (طُبّقت عبر migration: profiles_for_everyone_owner_name_lock)
+-- سياسة profiles_insert صارت: id = auth.uid() (تشمل الزائر المجهول)، واسم المالك يُفرض Doey في الـ trigger،
+-- والدالة get_profiles تعيد علامة verified (حساب غير مجهول)، وسياسة رفع avatars لكل جلسة في مجلدها فقط.
