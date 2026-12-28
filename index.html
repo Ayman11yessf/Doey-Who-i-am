@@ -7,10 +7,12 @@
   <meta name="description" content="الموقع الرسمي لـ Doey — تابع حساباتي واكتشف مشاريعي.">
   <title>Doey | الموقع الرسمي</title>
   <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <meta name="author" content="Doey">
   <meta name="copyright" content="© 2026 Doey">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Doey","inLanguage":"ar","description":"الموقع الرسمي لـ Doey — حساباتي ومشاريعي وتعريف بالألعاب."}</script>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net https://www.youtube.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://uewwsqujnrpigxovnzmy.supabase.co; connect-src https://*.supabase.co wss://*.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net https://www.youtube.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://uewwsqujnrpigxovnzmy.supabase.co; connect-src https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; base-uri 'none'; form-action 'self'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Doey | الموقع الرسمي">
@@ -422,6 +424,21 @@ button.c-who { cursor:pointer; } button.c-who:hover strong { text-decoration:und
 .add-friend { display:flex; gap:8px; flex-wrap:wrap; } .add-friend input { flex:1; min-width:200px; font:inherit; padding:11px 14px; border-radius:12px; border:1px solid #78bfff33; background:#0a1d3acc; color:var(--text); }
 .fr-title { margin:10px 0 0; font-size:1.05rem; } .friend-login { padding:20px; display:grid; gap:14px; max-width:420px; }
 @media(max-width:560px) { .room-item { flex-direction:column; align-items:stretch; } .fr-btns { flex-wrap:wrap; } }
+.owner-badge { display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; background:linear-gradient(135deg,#ffe066,#ffb300); color:#3a2a00; font-size:.78rem; font-weight:900; box-shadow:0 0 10px #ffc83d88; }
+.owner-name { color:#ffd84d; }
+.owner-pill { display:inline-block; padding:3px 12px; border-radius:99px; background:linear-gradient(135deg,#ffe066,#ffb300); color:#3a2a00; font-size:.78rem; font-weight:900; box-shadow:0 0 14px #ffc83d66; }
+.hdr-btn.owner-ring { border-color:#ffd84d; box-shadow:0 0 14px #ffc83d77; }
+.auth-btn.danger { background:linear-gradient(100deg,#d6334f,#ff6b6b); color:#fff; box-shadow:0 6px 20px #ff4d6d44; }
+.react-bar { display:flex; gap:6px; flex-wrap:wrap; }
+.react-btn { font-size:1.25rem; line-height:1; padding:8px 11px; border-radius:12px; border:1px solid #78bfff33; background:#ffffff0d; cursor:pointer; }
+.react-btn:hover { background:#168cff2a; transform:translateY(-2px); }
+.react { position:absolute; bottom:8%; font-size:2rem; pointer-events:none; animation:floatUp 2.2s ease-out forwards; z-index:3; }
+@keyframes floatUp { from { transform:translateY(0) scale(.8); opacity:1; } to { transform:translateY(-220px) scale(1.4); opacity:0; } }
+.chat { display:grid; gap:8px; max-width:960px; padding:14px; border-radius:16px; background:#0b2a4f88; border:1px solid #78bfff22; }
+.chat-log { list-style:none; margin:0; padding:0; max-height:200px; min-height:60px; overflow:auto; display:grid; gap:4px; align-content:start; }
+.chat-msg { font-size:.92rem; line-height:1.7; overflow-wrap:anywhere; } .chat-msg b { color:#8fcfff; } .chat-msg.mine b { color:#ffd84d; }
+.chat-form { display:flex; gap:8px; } .chat-form input { flex:1; font:inherit; padding:10px 14px; border-radius:12px; border:1px solid #78bfff33; background:#0a1d3acc; color:var(--text); }
+@media(prefers-reduced-motion:reduce) { .react { animation-duration:.01s; } }
 </style>
 </head>
 <body>

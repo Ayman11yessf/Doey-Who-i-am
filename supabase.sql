@@ -127,3 +127,7 @@ grant execute on function public.like_counts() to anon, authenticated;
 -- ملفات شخصية للجميع (طُبّقت عبر migration: profiles_for_everyone_owner_name_lock)
 -- سياسة profiles_insert صارت: id = auth.uid() (تشمل الزائر المجهول)، واسم المالك يُفرض Doey في الـ trigger،
 -- والدالة get_profiles تعيد علامة verified (حساب غير مجهول)، وسياسة رفع avatars لكل جلسة في مجلدها فقط.
+
+-- علامة المالك وإدارة الغرف (طُبّقت عبر migration: owner_badge_room_manage)
+-- owner_email() يحدد بريد المالك في مكان واحد، owner_user_id() لعلامة ★، rename_room/delete_room للمضيف،
+-- وjoin_room يسمح للمضيف بالعودة لغرفته دون كلمة مرور.
