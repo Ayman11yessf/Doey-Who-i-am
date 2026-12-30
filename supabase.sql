@@ -131,3 +131,7 @@ grant execute on function public.like_counts() to anon, authenticated;
 -- علامة المالك وإدارة الغرف (طُبّقت عبر migration: owner_badge_room_manage)
 -- owner_email() يحدد بريد المالك في مكان واحد، owner_user_id() لعلامة ★، rename_room/delete_room للمضيف،
 -- وjoin_room يسمح للمضيف بالعودة لغرفته دون كلمة مرور.
+
+-- الدردشات والمجموعات والوسائط (طُبّقت عبر migration: chats_dm_groups_media)
+-- الجداول: chats, chat_members, messages — الدوال: open_dm, create_group, add_group_members, leave_chat, rename_group,
+-- delete_group, mark_read, my_chats, chat_members_list — مخزن خاص chat-media (حتى 25MB) وسياسات Realtime لقنوات chat:<id>.
