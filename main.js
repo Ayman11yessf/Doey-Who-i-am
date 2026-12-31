@@ -378,8 +378,25 @@ document.addEventListener('langchange', () => posts.forEach(labels));
 return;
 }
 sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+function attachPost(art, id) {
+  const safeId = String(id || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 64);
+  if (!safeId || byId[safeId]) return;
+  art.dataset.post = safeId;
+  const p = { art, id: safeId, likes: 0, liked: false, comments: [], replyTo: null };
+  posts.push(p);
+  byId[safeId] = p;
+  build(p);
+  labels(p);
+  if (configured) { loadLikes(); loadComments(); }
+}
+function detachPost(id) {
+  const safeId = String(id || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 64);
+  const idx = posts.findIndex(x => x.id === safeId);
+  if (idx >= 0) posts.splice(idx, 1);
+  delete byId[safeId];
+}
 window.DOEY_API = { sb, ensureSession: () => ensureSession(), user: () => user, google: () => !!user && !user.is_anonymous, ownerId: () => ownerId, owner: () => owner, profile: () => myProfile,
-setProfile: p => { myProfile = p; posts.forEach(labels); loadComments(); }, reload: () => loadComments() };
+setProfile: p => { myProfile = p; posts.forEach(labels); loadComments(); }, reload: () => loadComments(), attachPost, detachPost };
 const dlg = $('authDialog'), form = $('authForm'), msg = $('authMsg');
 $('ownerBtn').addEventListener('click', async () => { if (owner) { await sb.auth.signOut(); return; } msg.textContent = ''; dlg.showModal(); });
 $('authClose').addEventListener('click', () => dlg.close());
@@ -3409,7 +3426,10 @@ loadAllData();
   }
 
   function renderOwnerPosts() {
-    postsSec.querySelectorAll('article.owner-pub-post').forEach(n => n.remove());
+    postsSec.querySelectorAll('article.owner-pub-post').forEach(n => {
+      if (api() && api().detachPost && n.dataset.post) api().detachPost(n.dataset.post);
+      n.remove();
+    });
     const anchor = postsSec.querySelector('.section-head');
     if (!anchor) return;
     const frag = document.createDocumentFragment();
@@ -3421,7 +3441,14 @@ loadAllData();
       const imUrl = safeImg(p.image_url);
       if (imUrl) {
         const img = el('img', 'owner-post-img');
-        img.src = imUrl; img.alt = ''; img.loading = 'lazy';
+        img.src = imUrl; img.alt = '';
+        img.decoding = 'async';
+        img.addEventListener('error', () => {
+          img.style.display = 'none';
+          const warn = el('p', 'muted small', '⚠️ تعذّر تحميل الصورة المرفقة.');
+          warn.style.marginTop = '8px';
+          art.insertBefore(warn, img.nextSibling);
+        });
         img.addEventListener('click', () => {
           const lb = $('lightbox'), lbImg = $('lbImg'), lbCap = $('lbCap');
           if (lb && lbImg) { lbImg.src = imUrl; if (lbCap) lbCap.textContent = p.body.slice(0, 120); lb.showModal(); }
@@ -3463,6 +3490,7 @@ loadAllData();
             try { await sb().from('site_posts').delete().eq('id', p.id); } catch (e) {}
           }
           setLoc(K_POSTS, getLoc(K_POSTS).filter(x => String(x.id) !== String(p.id)));
+          if (api() && api().detachPost) api().detachPost(p.id);
           ownerPosts = ownerPosts.filter(x => String(x.id) !== String(p.id));
           renderOwnerPosts();
           toast(OT('تم حذف المنشور ✓'));
@@ -3471,6 +3499,9 @@ loadAllData();
       foot.append(src, delBtn);
       art.append(foot);
       frag.append(art);
+      if (api() && api().attachPost) {
+        try { api().attachPost(art, p.id); } catch (e) {}
+      }
     });
     anchor.after(frag);
   }
@@ -3583,7 +3614,10 @@ loadAllData();
       if (!body) { toast(OT('اكتب نص المنشور أولاً.')); return; }
       submit.disabled = true;
       const upRes = chosenFile ? await uploadOwnerImg(chosenFile) : { url: '', err: '' };
-      if (upRes.err) toast('⚠️ خطأ رفع الصورة: ' + upRes.err);
+      if (upRes.err) {
+        toast('⚠️ خطأ رفع الصورة: ' + upRes.err);
+        if (!upRes.url) { submit.disabled = false; return; }
+      }
       const image_url = upRes.url || '';
       const payload = {
         body,
