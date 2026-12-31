@@ -3181,3 +3181,521 @@ document.addEventListener('langchange', () => {
 syncStaticBtns();
 loadAllData();
 })();
+
+/* ============================================================
+   Owner Publisher: Publish & Delete Posts and Projects
+   ============================================================ */
+(function () {
+  const OWNER_I18N = {
+    'نشر منشور': ['Publish post', 'Publicar entrada'],
+    'نشر مشروع': ['Publish project', 'Publicar proyecto'],
+    'منشور جديد': ['New post', 'Nueva publicación'],
+    'مشروع جديد': ['New project', 'Nuevo proyecto'],
+    'نص المنشور': ['Post text', 'Texto de la publicación'],
+    'اكتب نص المنشور هنا...': ['Write your post here...', 'Escribe tu publicación aquí...'],
+    'المصدر': ['Source', 'Fuente'],
+    'الموقع نفسه': ['This website', 'Este sitio web'],
+    'فيسبوك': ['Facebook', 'Facebook'],
+    'يوتيوب': ['YouTube', 'YouTube'],
+    'ديسكورد': ['Discord', 'Discord'],
+    'رابط المصدر (اختياري)': ['Source link (optional)', 'Enlace de la fuente (opcional)'],
+    'صورة مرفقة (اختياري)': ['Attached image (optional)', 'Imagen adjunta (opcional)'],
+    'اسم المشروع': ['Project name', 'Nombre del proyecto'],
+    'وصف المشروع': ['Project description', 'Descripción del proyecto'],
+    'نوع المشروع': ['Project tag', 'Etiqueta del proyecto'],
+    'رابط المشروع (اختياري)': ['Project link (optional)', 'Enlace del proyecto (opcional)'],
+    'شعار أو صورة المشروع (اختياري)': ['Project icon/image (optional)', 'Imagen del proyecto (opcional)'],
+    'نشر': ['Publish', 'Publicar'],
+    'إلغاء': ['Cancel', 'Cancelar'],
+    'إزالة الصورة': ['Remove image', 'Quitar imagen'],
+    'اختر صورة': ['Choose image', 'Elegir imagen'],
+    'تم نشر المنشور ✓': ['Post published ✓', 'Publicación creada ✓'],
+    'تم نشر المشروع ✓': ['Project published ✓', 'Proyecto publicado ✓'],
+    'تم حذف المنشور ✓': ['Post deleted ✓', 'Publicación eliminada ✓'],
+    'تم حذف المشروع ✓': ['Project deleted ✓', 'Proyecto eliminado ✓'],
+    'حذف': ['Delete', 'Eliminar'],
+    'تأكيد الحذف': ['Confirm delete', 'Confirmar eliminación'],
+    'هل أنت متأكد من حذف هذا المنشور؟': ['Are you sure you want to delete this post?', '¿Seguro que quieres eliminar esta publicación?'],
+    'هل أنت متأكد من حذف هذا المشروع؟': ['Are you sure you want to delete this project?', '¿Seguro que quieres eliminar este proyecto?'],
+    'اكتب نص المنشور أولاً.': ['Write the post text first.', 'Escribe el texto primero.'],
+    'أدخل اسم المشروع ووصفه.': ['Enter the project name and description.', 'Introduce el nombre y la descripción del proyecto.'],
+    'زيارة المشروع': ['Visit project', 'Visitar proyecto'],
+    'إغلاق': ['Close', 'Cerrar'],
+    'مرحلة': ['Level', 'Nivel'],
+    'لعبة': ['Game', 'Juego'],
+    'موقع': ['Website', 'Sitio web'],
+    'تطبيق': ['App', 'Aplicación'],
+    'أداة': ['Tool', 'Herramienta'],
+    'مشروع': ['Project', 'Proyecto']
+  };
+
+  const lang = () => document.documentElement.lang || 'ar';
+  const OT = s => {
+    const l = lang();
+    if (l === 'ar') return s;
+    const e = OWNER_I18N[s];
+    if (!e) return window.T ? window.T(s) : s;
+    return l === 'en' ? e[0] : l === 'es' ? e[1] : s;
+  };
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, txt) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  };
+  const toast = msg => { if (window.showToast) window.showToast(msg); };
+  const api = () => window.DOEY_API || null;
+  const sb = () => (api() && api().sb) || null;
+  const isOwner = () => !!(api() && api().owner && api().owner());
+  const safeUrl = u => {
+    if (!u) return '';
+    try {
+      const p = new URL(u, location.href);
+      return (p.protocol === 'https:' || p.protocol === 'http:') ? p.href : '';
+    } catch (e) { return ''; }
+  };
+  const safeImg = u => {
+    if (!u) return '';
+    if (u.startsWith('data:image/') || u.startsWith('blob:')) return u;
+    return safeUrl(u);
+  };
+  const mkSvg = d => {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('fill', 'none');
+    s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', '2.2');
+    s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round');
+    s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = d;
+    return s;
+  };
+  const SVG_PLUS = '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>';
+  const SVG_TRASH = '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>';
+
+  const K_POSTS = 'doey_owner_posts_v1';
+  const K_PROJECTS = 'doey_owner_projects_v1';
+  const getLoc = k => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) { return []; } };
+  const setLoc = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+  const postsSec = $('posts');
+  const projList = $('projectList');
+  if (!postsSec || !projList) return;
+
+  function compressImg(file) {
+    return new Promise(resolve => {
+      const r = new FileReader();
+      r.onload = () => {
+        const im = new Image();
+        im.onload = () => {
+          const max = 960;
+          let w = im.width, h = im.height;
+          if (w > max || h > max) {
+            if (w > h) { h = Math.round((h * max) / w); w = max; }
+            else { w = Math.round((w * max) / h); h = max; }
+          }
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(im, 0, 0, w, h);
+          resolve(c.toDataURL('image/jpeg', 0.82));
+        };
+        im.onerror = () => resolve(r.result);
+        im.src = r.result;
+      };
+      r.onerror = () => resolve('');
+      r.readAsDataURL(file);
+    });
+  }
+
+  async function uploadOwnerImg(file) {
+    if (!file) return '';
+    if (sb() && api().user && api().user()) {
+      try {
+        const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+        const path = `${api().user().id}/owner-${Date.now()}.${ext}`;
+        const up = await sb().storage.from('chat-media').upload(path, file, { upsert: false, contentType: file.type });
+        if (!up.error) {
+          const pub = sb().storage.from('chat-media').getPublicUrl(path);
+          if (pub && pub.data && pub.data.publicUrl) return pub.data.publicUrl;
+        }
+      } catch (e) {}
+    }
+    return await compressImg(file);
+  }
+
+  function showConfirm(message, onYes) {
+    const d = el('dialog', 'owner-pub-dlg');
+    const head = el('div', 'd-head');
+    head.append(el('h2', '', '⚠️ ' + OT('تأكيد الحذف')));
+    const closeBtn = el('button', 'auth-btn ghost', '×'); closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', OT('إغلاق'));
+    closeBtn.addEventListener('click', () => { d.close(); d.remove(); });
+    head.append(closeBtn);
+    const p = el('p', 'muted', message);
+    const row = el('div', 'chat-confirm-btns');
+    const yes = el('button', 'auth-btn grp-confirm-yes', OT('تأكيد الحذف')); yes.type = 'button';
+    const no = el('button', 'auth-btn ghost', OT('إلغاء')); no.type = 'button';
+    no.addEventListener('click', () => { d.close(); d.remove(); });
+    yes.addEventListener('click', async () => { yes.disabled = true; await onYes(); d.close(); d.remove(); });
+    row.append(yes, no);
+    d.append(head, p, row);
+    d.addEventListener('click', e => { if (e.target === d) { d.close(); d.remove(); } });
+    document.body.append(d);
+    d.showModal();
+  }
+
+  /* Add Owner-Only Publish buttons in section headers */
+  const postHead = postsSec.querySelector('.section-head');
+  const projHead = $('projects') && $('projects').querySelector('.section-head');
+
+  const pubPostBtn = el('button', 'owner-pub-btn');
+  pubPostBtn.type = 'button'; pubPostBtn.hidden = true;
+  pubPostBtn.id = 'ownerPubPostBtn';
+  pubPostBtn.append(mkSvg(SVG_PLUS), el('span', '', OT('نشر منشور')));
+  if (postHead) postHead.append(pubPostBtn);
+
+  const pubProjBtn = el('button', 'owner-pub-btn');
+  pubProjBtn.type = 'button'; pubProjBtn.hidden = true;
+  pubProjBtn.id = 'ownerPubProjBtn';
+  pubProjBtn.append(mkSvg(SVG_PLUS), el('span', '', OT('نشر مشروع')));
+  if (projHead) projHead.append(pubProjBtn);
+
+  function syncOwnerBtns() {
+    const show = isOwner();
+    pubPostBtn.hidden = !show;
+    pubProjBtn.hidden = !show;
+    pubPostBtn.querySelector('span').textContent = OT('نشر منشور');
+    pubProjBtn.querySelector('span').textContent = OT('نشر مشروع');
+    document.querySelectorAll('.owner-item-del').forEach(b => { b.hidden = !show; });
+  }
+
+  let ownerPosts = [];
+  let ownerProjects = [];
+
+  async function loadOwnerContent() {
+    const locPosts = getLoc(K_POSTS);
+    const locProjs = getLoc(K_PROJECTS);
+    let cloudPosts = [], cloudProjs = [];
+    if (sb()) {
+      try {
+        const pr = await sb().from('site_posts').select('id,body,source_label,source_url,image_url,created_at').order('created_at', { ascending: false }).limit(50);
+        if (!pr.error && Array.isArray(pr.data)) cloudPosts = pr.data.map(x => ({ ...x, source: 'cloud' }));
+      } catch (e) {}
+      try {
+        const jr = await sb().from('site_projects').select('id,title,description,tag,link_url,image_url,created_at').order('created_at', { ascending: false }).limit(50);
+        if (!jr.error && Array.isArray(jr.data)) cloudProjs = jr.data.map(x => ({ ...x, source: 'cloud' }));
+      } catch (e) {}
+    }
+    const pIds = new Set(cloudPosts.map(x => String(x.id)));
+    ownerPosts = [...cloudPosts, ...locPosts.filter(x => !pIds.has(String(x.id)))];
+    const jIds = new Set(cloudProjs.map(x => String(x.id)));
+    ownerProjects = [...cloudProjs, ...locProjs.filter(x => !jIds.has(String(x.id)))];
+    renderOwnerPosts();
+    renderOwnerProjects();
+  }
+
+  function renderOwnerPosts() {
+    postsSec.querySelectorAll('article.owner-pub-post').forEach(n => n.remove());
+    const anchor = postsSec.querySelector('.section-head');
+    if (!anchor) return;
+    const frag = document.createDocumentFragment();
+    ownerPosts.forEach(p => {
+      const art = el('article', 'post owner-pub-post');
+      art.id = 'owner-post-' + p.id;
+      const bodyP = el('p', 'post-text', p.body);
+      art.append(bodyP);
+      const imUrl = safeImg(p.image_url);
+      if (imUrl) {
+        const img = el('img', 'owner-post-img');
+        img.src = imUrl; img.alt = ''; img.loading = 'lazy';
+        img.addEventListener('click', () => {
+          const lb = $('lightbox'), lbImg = $('lbImg'), lbCap = $('lbCap');
+          if (lb && lbImg) { lbImg.src = imUrl; if (lbCap) lbCap.textContent = p.body.slice(0, 120); lb.showModal(); }
+        });
+        art.append(img);
+      }
+      const foot = el('div', 'owner-post-foot');
+      const src = el('div', 'post-source');
+      const srcUrl = safeUrl(p.source_url);
+      const dateStr = p.created_at ? new Intl.DateTimeFormat(lang(), { dateStyle: 'medium' }).format(new Date(p.created_at)) : '';
+      src.append(el('span', '', OT('منشور من') + ' '));
+      if (srcUrl) {
+        const a = el('a', '', OT(p.source_label || 'الموقع نفسه'));
+        a.href = srcUrl; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        src.append(a);
+      } else {
+        src.append(el('b', '', OT(p.source_label || 'الموقع نفسه')));
+      }
+      if (dateStr) {
+        const tm = el('time', '', dateStr);
+        tm.style.marginInlineStart = '8px';
+        tm.style.opacity = '.8';
+        src.append(tm);
+      }
+      const delBtn = el('button', 'owner-item-del');
+      delBtn.type = 'button'; delBtn.hidden = !isOwner();
+      delBtn.append(mkSvg(SVG_TRASH), el('span', '', OT('حذف')));
+      delBtn.addEventListener('click', () => {
+        showConfirm(OT('هل أنت متأكد من حذف هذا المنشور؟'), async () => {
+          if (p.source === 'cloud' && sb()) {
+            try { await sb().from('site_posts').delete().eq('id', p.id); } catch (e) {}
+          }
+          setLoc(K_POSTS, getLoc(K_POSTS).filter(x => String(x.id) !== String(p.id)));
+          ownerPosts = ownerPosts.filter(x => String(x.id) !== String(p.id));
+          renderOwnerPosts();
+          toast(OT('تم حذف المنشور ✓'));
+        });
+      });
+      foot.append(src, delBtn);
+      art.append(foot);
+      frag.append(art);
+    });
+    anchor.after(frag);
+  }
+
+  function renderOwnerProjects() {
+    projList.querySelectorAll('article.owner-pub-proj').forEach(n => n.remove());
+    const frag = document.createDocumentFragment();
+    ownerProjects.forEach(j => {
+      const art = el('article', 'card project-card owner-pub-proj');
+      art.dataset.search = (j.title + ' ' + j.description + ' ' + (j.tag || '')).toLowerCase();
+      const logo = el('div', 'project-logo');
+      const imUrl = safeImg(j.image_url);
+      if (imUrl) {
+        const im = el('img'); im.src = imUrl; im.alt = ''; im.width = 66; im.height = 66; im.loading = 'lazy';
+        im.style.width = '100%'; im.style.height = '100%'; im.style.objectFit = 'cover'; im.style.borderRadius = 'inherit';
+        logo.append(im);
+      } else {
+        logo.textContent = '🚀';
+        logo.style.display = 'grid'; logo.style.placeItems = 'center'; logo.style.fontSize = '1.8rem';
+      }
+      const info = el('div', 'project-info');
+      info.append(el('h3', '', j.title), el('p', '', j.description));
+      const metaRow = el('div', 'owner-proj-meta');
+      metaRow.append(el('span', 'pill', OT(j.tag || 'مشروع')));
+      const link = safeUrl(j.link_url);
+      if (link) {
+        const a = el('a', 'action', OT('زيارة المشروع') + ' ↗');
+        a.href = link; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.style.marginTop = '0'; a.style.padding = '6px 12px'; a.style.fontSize = '.8rem';
+        metaRow.append(a);
+      }
+      const delBtn = el('button', 'owner-item-del');
+      delBtn.type = 'button'; delBtn.hidden = !isOwner();
+      delBtn.append(mkSvg(SVG_TRASH), el('span', '', OT('حذف')));
+      delBtn.addEventListener('click', () => {
+        showConfirm(OT('هل أنت متأكد من حذف هذا المشروع؟'), async () => {
+          if (j.source === 'cloud' && sb()) {
+            try { await sb().from('site_projects').delete().eq('id', j.id); } catch (e) {}
+          }
+          setLoc(K_PROJECTS, getLoc(K_PROJECTS).filter(x => String(x.id) !== String(j.id)));
+          ownerProjects = ownerProjects.filter(x => String(x.id) !== String(j.id));
+          renderOwnerProjects();
+          toast(OT('تم حذف المشروع ✓'));
+        });
+      });
+      metaRow.append(delBtn);
+      info.append(metaRow);
+      art.append(logo, info);
+      frag.append(art);
+    });
+    projList.prepend(frag);
+  }
+
+  function openPublishPostModal() {
+    if (!isOwner()) return;
+    const d = el('dialog', 'owner-pub-dlg');
+    const head = el('div', 'd-head');
+    head.append(el('h2', '', '📝 ' + OT('منشور جديد')));
+    const closeBtn = el('button', 'auth-btn ghost', '×'); closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', OT('إغلاق'));
+    closeBtn.addEventListener('click', () => { d.close(); d.remove(); });
+    head.append(closeBtn);
+
+    const form = el('form');
+    const bodyLbl = el('label', '', OT('نص المنشور'));
+    const bodyTa = el('textarea'); bodyTa.maxLength = 2000; bodyTa.required = true; bodyTa.placeholder = OT('اكتب نص المنشور هنا...');
+    bodyLbl.append(bodyTa);
+
+    const srcLbl = el('label', '', OT('المصدر'));
+    const srcSel = el('select');
+    ['الموقع نفسه', 'فيسبوك', 'يوتيوب', 'ديسكورد'].forEach(k => {
+      const o = el('option', '', OT(k)); o.value = k; srcSel.append(o);
+    });
+    srcLbl.append(srcSel);
+
+    const urlLbl = el('label', '', OT('رابط المصدر (اختياري)'));
+    const urlIn = el('input'); urlIn.type = 'url'; urlIn.placeholder = 'https://...';
+    urlLbl.append(urlIn);
+
+    const imgLbl = el('label', '', OT('صورة مرفقة (اختياري)'));
+    const fileIn = el('input'); fileIn.type = 'file'; fileIn.accept = 'image/*'; fileIn.hidden = true;
+    const pickBtn = el('button', 'auth-btn ghost', '📷 ' + OT('اختر صورة')); pickBtn.type = 'button';
+    const prev = el('div', 'owner-img-preview'); prev.hidden = true;
+    const prevImg = el('img'); prevImg.alt = '';
+    const prevName = el('span');
+    const remBtn = el('button', 'auth-btn ghost', '×'); remBtn.type = 'button'; remBtn.style.padding = '3px 9px';
+    prev.append(prevImg, prevName, remBtn);
+    let chosenFile = null;
+    pickBtn.addEventListener('click', () => fileIn.click());
+    fileIn.addEventListener('change', () => {
+      const f = fileIn.files && fileIn.files[0];
+      if (!f) return;
+      chosenFile = f;
+      prevImg.src = URL.createObjectURL(f);
+      prevName.textContent = f.name;
+      prev.hidden = false;
+    });
+    remBtn.addEventListener('click', () => { chosenFile = null; fileIn.value = ''; prev.hidden = true; });
+    imgLbl.append(pickBtn, fileIn, prev);
+
+    const row = el('div', 'chat-confirm-btns');
+    const submit = el('button', 'auth-btn', OT('نشر')); submit.type = 'submit';
+    const cancel = el('button', 'auth-btn ghost', OT('إلغاء')); cancel.type = 'button';
+    cancel.addEventListener('click', () => { d.close(); d.remove(); });
+    row.append(submit, cancel);
+
+    form.append(bodyLbl, srcLbl, urlLbl, imgLbl, row);
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const body = bodyTa.value.trim();
+      if (!body) { toast(OT('اكتب نص المنشور أولاً.')); return; }
+      submit.disabled = true;
+      const image_url = chosenFile ? await uploadOwnerImg(chosenFile) : '';
+      const payload = {
+        body,
+        source_label: srcSel.value || 'الموقع نفسه',
+        source_url: safeUrl(urlIn.value.trim()) || null,
+        image_url: image_url || null,
+        created_at: new Date().toISOString()
+      };
+      let item = { id: 'lp_' + Date.now(), ...payload, source: 'local' };
+      if (sb()) {
+        try {
+          const ins = await sb().from('site_posts').insert({
+            body: payload.body,
+            source_label: payload.source_label,
+            source_url: payload.source_url,
+            image_url: payload.image_url
+          }).select('id,body,source_label,source_url,image_url,created_at').single();
+          if (!ins.error && ins.data) item = { ...ins.data, source: 'cloud' };
+        } catch (err) {}
+      }
+      if (item.source === 'local') {
+        const loc = getLoc(K_POSTS); loc.unshift(item); setLoc(K_POSTS, loc);
+      }
+      ownerPosts.unshift(item);
+      renderOwnerPosts();
+      toast(OT('تم نشر المنشور ✓'));
+      d.close(); d.remove();
+    });
+
+    d.append(head, form);
+    d.addEventListener('click', e => { if (e.target === d) { d.close(); d.remove(); } });
+    document.body.append(d);
+    d.showModal();
+  }
+
+  function openPublishProjectModal() {
+    if (!isOwner()) return;
+    const d = el('dialog', 'owner-pub-dlg');
+    const head = el('div', 'd-head');
+    head.append(el('h2', '', '🚀 ' + OT('مشروع جديد')));
+    const closeBtn = el('button', 'auth-btn ghost', '×'); closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', OT('إغلاق'));
+    closeBtn.addEventListener('click', () => { d.close(); d.remove(); });
+    head.append(closeBtn);
+
+    const form = el('form');
+    const tLbl = el('label', '', OT('اسم المشروع'));
+    const tIn = el('input'); tIn.type = 'text'; tIn.maxLength = 60; tIn.required = true;
+    tLbl.append(tIn);
+
+    const dLbl = el('label', '', OT('وصف المشروع'));
+    const dTa = el('textarea'); dTa.maxLength = 400; dTa.required = true;
+    dLbl.append(dTa);
+
+    const tagLbl = el('label', '', OT('نوع المشروع'));
+    const tagSel = el('select');
+    ['مشروع', 'مرحلة', 'لعبة', 'موقع', 'تطبيق', 'أداة'].forEach(k => {
+      const o = el('option', '', OT(k)); o.value = k; tagSel.append(o);
+    });
+    tagLbl.append(tagSel);
+
+    const uLbl = el('label', '', OT('رابط المشروع (اختياري)'));
+    const uIn = el('input'); uIn.type = 'url'; uIn.placeholder = 'https://...';
+    uLbl.append(uIn);
+
+    const imgLbl = el('label', '', OT('شعار أو صورة المشروع (اختياري)'));
+    const fileIn = el('input'); fileIn.type = 'file'; fileIn.accept = 'image/*'; fileIn.hidden = true;
+    const pickBtn = el('button', 'auth-btn ghost', '📷 ' + OT('اختر صورة')); pickBtn.type = 'button';
+    const prev = el('div', 'owner-img-preview'); prev.hidden = true;
+    const prevImg = el('img'); prevImg.alt = '';
+    const prevName = el('span');
+    const remBtn = el('button', 'auth-btn ghost', '×'); remBtn.type = 'button'; remBtn.style.padding = '3px 9px';
+    prev.append(prevImg, prevName, remBtn);
+    let chosenFile = null;
+    pickBtn.addEventListener('click', () => fileIn.click());
+    fileIn.addEventListener('change', () => {
+      const f = fileIn.files && fileIn.files[0];
+      if (!f) return;
+      chosenFile = f;
+      prevImg.src = URL.createObjectURL(f);
+      prevName.textContent = f.name;
+      prev.hidden = false;
+    });
+    remBtn.addEventListener('click', () => { chosenFile = null; fileIn.value = ''; prev.hidden = true; });
+    imgLbl.append(pickBtn, fileIn, prev);
+
+    const row = el('div', 'chat-confirm-btns');
+    const submit = el('button', 'auth-btn', OT('نشر')); submit.type = 'submit';
+    const cancel = el('button', 'auth-btn ghost', OT('إلغاء')); cancel.type = 'button';
+    cancel.addEventListener('click', () => { d.close(); d.remove(); });
+    row.append(submit, cancel);
+
+    form.append(tLbl, dLbl, tagLbl, uLbl, imgLbl, row);
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const title = tIn.value.trim();
+      const description = dTa.value.trim();
+      if (!title || !description) { toast(OT('أدخل اسم المشروع ووصفه.')); return; }
+      submit.disabled = true;
+      const image_url = chosenFile ? await uploadOwnerImg(chosenFile) : '';
+      const payload = {
+        title,
+        description,
+        tag: tagSel.value || 'مشروع',
+        link_url: safeUrl(uIn.value.trim()) || null,
+        image_url: image_url || null,
+        created_at: new Date().toISOString()
+      };
+      let item = { id: 'lj_' + Date.now(), ...payload, source: 'local' };
+      if (sb()) {
+        try {
+          const ins = await sb().from('site_projects').insert({
+            title: payload.title,
+            description: payload.description,
+            tag: payload.tag,
+            link_url: payload.link_url,
+            image_url: payload.image_url
+          }).select('id,title,description,tag,link_url,image_url,created_at').single();
+          if (!ins.error && ins.data) item = { ...ins.data, source: 'cloud' };
+        } catch (err) {}
+      }
+      if (item.source === 'local') {
+        const loc = getLoc(K_PROJECTS); loc.unshift(item); setLoc(K_PROJECTS, loc);
+      }
+      ownerProjects.unshift(item);
+      renderOwnerProjects();
+      toast(OT('تم نشر المشروع ✓'));
+      d.close(); d.remove();
+    });
+
+    d.append(head, form);
+    d.addEventListener('click', e => { if (e.target === d) { d.close(); d.remove(); } });
+    document.body.append(d);
+    d.showModal();
+  }
+
+  pubPostBtn.addEventListener('click', openPublishPostModal);
+  pubProjBtn.addEventListener('click', openPublishProjectModal);
+  document.addEventListener('doey-auth', () => { syncOwnerBtns(); loadOwnerContent(); });
+  document.addEventListener('langchange', () => { syncOwnerBtns(); renderOwnerPosts(); renderOwnerProjects(); });
+  syncOwnerBtns();
+  loadOwnerContent();
+})();

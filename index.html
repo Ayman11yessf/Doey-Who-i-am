@@ -1156,6 +1156,110 @@ html[dir="rtl"] .grp-settings-panel {
   .vlb-vol { display: none; }
   .vlb-audio-ctrl { padding: 0; border: 0; background: transparent; }
 }
+
+/* ============================================================
+   DOEY v39 — Owner Publish Posts & Projects UI
+   ============================================================ */
+.owner-pub-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(245, 185, 66, 0.55);
+  background: linear-gradient(135deg, rgba(245, 185, 66, 0.2), rgba(22, 140, 255, 0.22));
+  color: #fff3c4;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex: none;
+  box-shadow: 0 6px 20px rgba(245, 185, 66, 0.16);
+  transition: transform 0.18s var(--ease-out), border-color 0.18s, background 0.18s, box-shadow 0.18s;
+}
+.owner-pub-btn[hidden] { display: none !important; }
+.owner-pub-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 213, 107, 0.9);
+  background: linear-gradient(135deg, rgba(245, 185, 66, 0.34), rgba(22, 140, 255, 0.32));
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(245, 185, 66, 0.28);
+}
+.owner-pub-btn svg { width: 16px; height: 16px; flex: none; }
+.owner-pub-dlg {
+  width: min(94vw, 520px);
+  padding: 20px;
+  border-radius: 22px;
+  border: 1px solid rgba(120, 191, 255, 0.36);
+  background: linear-gradient(165deg, #092047, #051229);
+  color: var(--text);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.owner-pub-dlg form { display: grid; gap: 11px; margin-top: 12px; }
+.owner-pub-dlg label { display: grid; gap: 5px; font-size: 0.84rem; font-weight: 700; color: #cfe6ff; }
+.owner-pub-dlg input[type="text"],
+.owner-pub-dlg input[type="url"],
+.owner-pub-dlg textarea,
+.owner-pub-dlg select {
+  width: 100%;
+  font: inherit;
+  font-size: 0.92rem;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(120, 191, 255, 0.28);
+  background: rgba(6, 20, 44, 0.9);
+  color: var(--text);
+  outline: none;
+}
+.owner-pub-dlg textarea { min-height: 110px; resize: vertical; line-height: 1.7; }
+.owner-pub-dlg input:focus,
+.owner-pub-dlg textarea:focus,
+.owner-pub-dlg select:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(22, 140, 255, 0.2);
+}
+.owner-img-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(12, 34, 70, 0.72);
+  border: 1px solid rgba(120, 191, 255, 0.24);
+}
+.owner-img-preview[hidden] { display: none; }
+.owner-img-preview img { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(255, 255, 255, 0.16); }
+.owner-img-preview span { flex: 1; min-width: 0; font-size: 0.82rem; color: #bfd4ee; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.owner-post-img {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-top: 12px;
+  border: 1px solid rgba(120, 191, 255, 0.24);
+  cursor: zoom-in;
+}
+.owner-item-del {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 107, 127, 0.42);
+  background: rgba(255, 61, 90, 0.16);
+  color: #ffb3be;
+  cursor: pointer;
+  margin-inline-start: auto;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.owner-item-del:hover { background: rgba(255, 61, 90, 0.34); border-color: rgba(255, 107, 127, 0.8); color: #fff; }
+.owner-item-del[hidden] { display: none !important; }
+.owner-post-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.owner-proj-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -1597,8 +1701,8 @@ html[dir="rtl"] .grp-settings-panel {
   </dialog>
   <div id="toast" role="status" aria-live="polite"></div>
   <button type="button" id="toTop" aria-label="العودة للأعلى" hidden>↑</button>
-  <script src="config.js?v=38" defer></script>
+  <script src="config.js?v=39" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" defer></script>
-  <script src="main.js?v=38" defer></script>
+  <script src="main.js?v=39" defer></script>
 </body>
 </html>

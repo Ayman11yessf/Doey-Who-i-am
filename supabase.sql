@@ -378,3 +378,44 @@ begin
     order by (m.user_id = creator) desc, m.joined_at asc;
 end $$;
 grant execute on function public.get_chat_group_members(uuid) to authenticated;
+
+-- ============================================================
+-- نشر المنشورات والمشاريع (للمالك فقط)
+-- ============================================================
+create table if not exists public.site_posts (
+  id uuid primary key default gen_random_uuid(),
+  body text not null check (char_length(btrim(body)) between 1 and 2000),
+  source_label text not null default 'الموقع نفسه',
+  source_url text,
+  image_url text,
+  created_by uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.site_projects (
+  id uuid primary key default gen_random_uuid(),
+  title text not null check (char_length(btrim(title)) between 1 and 60),
+  description text not null check (char_length(btrim(description)) between 1 and 400),
+  tag text not null default 'مشروع',
+  link_url text,
+  image_url text,
+  created_by uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+
+alter table public.site_posts enable row level security;
+alter table public.site_projects enable row level security;
+
+drop policy if exists site_posts_read on public.site_posts;
+create policy site_posts_read on public.site_posts for select using (true);
+drop policy if exists site_posts_insert_owner on public.site_posts;
+create policy site_posts_insert_owner on public.site_posts for insert to authenticated with check (public.is_owner());
+drop policy if exists site_posts_delete_owner on public.site_posts;
+create policy site_posts_delete_owner on public.site_posts for delete to authenticated using (public.is_owner());
+
+drop policy if exists site_projects_read on public.site_projects;
+create policy site_projects_read on public.site_projects for select using (true);
+drop policy if exists site_projects_insert_owner on public.site_projects;
+create policy site_projects_insert_owner on public.site_projects for insert to authenticated with check (public.is_owner());
+drop policy if exists site_projects_delete_owner on public.site_projects;
+create policy site_projects_delete_owner on public.site_projects for delete to authenticated using (public.is_owner());
