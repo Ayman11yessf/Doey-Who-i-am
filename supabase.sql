@@ -132,6 +132,249 @@ grant execute on function public.like_counts() to anon, authenticated;
 -- owner_email() يحدد بريد المالك في مكان واحد، owner_user_id() لعلامة ★، rename_room/delete_room للمضيف،
 -- وjoin_room يسمح للمضيف بالعودة لغرفته دون كلمة مرور.
 
--- الدردشات والمجموعات والوسائط (طُبّقت عبر migration: chats_dm_groups_media)
--- الجداول: chats, chat_members, messages — الدوال: open_dm, create_group, add_group_members, leave_chat, rename_group,
--- delete_group, mark_read, my_chats, chat_members_list — مخزن خاص chat-media (حتى 25MB) وسياسات Realtime لقنوات chat:<id>.
+-- ============================================================
+-- الدردشات والغروبات وإرسال الصور والفيديوهات (تحديث الدردشات)
+-- ============================================================
+create table if not exists public.chat_groups (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (char_length(btrim(name)) between 1 and 40),
+  icon text not null default '💬',
+  created_by uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.chat_group_members (
+  group_id uuid not null references public.chat_groups(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  joined_at timestamptz not null default now(),
+  primary key (group_id, user_id)
+);
+
+create table if not exists public.chat_messages (
+  id bigint generated always as identity primary key,
+  room_key text not null check (char_length(room_key) between 3 and 120),
+  sender_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  sender_name text not null default '',
+  body text not null default '',
+  media_type text check (media_type is null or media_type in ('image', 'video')),
+  media_url text,
+  created_at timestamptz not null default now()
+);
+create index if not exists chat_messages_room_idx on public.chat_messages (room_key, created_at);
+
+alter table public.chat_groups enable row level security;
+alter table public.chat_group_members enable row level security;
+alter table public.chat_messages enable row level security;
+
+drop policy if exists chat_groups_select on public.chat_groups;
+create policy chat_groups_select on public.chat_groups for select to authenticated using (
+  created_by = auth.uid() or exists (
+    select 1 from public.chat_group_members m where m.group_id = id and m.user_id = auth.uid()
+  )
+);
+drop policy if exists chat_groups_insert on public.chat_groups;
+create policy chat_groups_insert on public.chat_groups for insert to authenticated with check (created_by = auth.uid());
+
+drop policy if exists chat_group_members_select on public.chat_group_members;
+create policy chat_group_members_select on public.chat_group_members for select to authenticated using (
+  user_id = auth.uid() or exists (
+    select 1 from public.chat_groups g where g.id = group_id and g.created_by = auth.uid()
+  )
+);
+drop policy if exists chat_group_members_insert on public.chat_group_members;
+create policy chat_group_members_insert on public.chat_group_members for insert to authenticated with check (
+  user_id = auth.uid() or exists (
+    select 1 from public.chat_groups g where g.id = group_id and g.created_by = auth.uid()
+  )
+);
+
+drop policy if exists chat_messages_select on public.chat_messages;
+create policy chat_messages_select on public.chat_messages for select to authenticated using (
+  (room_key like 'dm:%' and room_key like '%' || auth.uid()::text || '%')
+  or (room_key like 'grp:%' and exists (
+    select 1 from public.chat_group_members m
+    where 'grp:' || m.group_id::text = room_key and m.user_id = auth.uid()
+  ))
+);
+drop policy if exists chat_messages_insert on public.chat_messages;
+create policy chat_messages_insert on public.chat_messages for insert to authenticated with check (
+  sender_id = auth.uid()
+);
+drop policy if exists chat_messages_delete on public.chat_messages;
+create policy chat_messages_delete on public.chat_messages for delete to authenticated using (
+  sender_id = auth.uid()
+);
+
+create or replace function public.create_chat_group(p_name text, p_icon text default '💬', p_members uuid[] default '{}')
+returns uuid language plpgsql security definer set search_path = public as $$
+declare
+  gid uuid;
+  uid uuid;
+begin
+  insert into public.chat_groups (name, icon, created_by)
+  values (btrim(p_name), coalesce(nullif(btrim(p_icon), ''), '💬'), auth.uid())
+  returning id into gid;
+
+  insert into public.chat_group_members (group_id, user_id) values (gid, auth.uid()) on conflict do nothing;
+  if p_members is not null then
+    foreach uid in array p_members loop
+      insert into public.chat_group_members (group_id, user_id) values (gid, uid) on conflict do nothing;
+    end loop;
+  end if;
+  return gid;
+end $$;
+grant execute on function public.create_chat_group(text, text, uuid[]) to authenticated;
+
+-- مجلد تخزين وسائط الدردشة (الصور والفيديوهات)
+insert into storage.buckets (id, name, public) values ('chat-media', 'chat-media', true) on conflict (id) do nothing;
+drop policy if exists chat_media_read on storage.objects;
+create policy chat_media_read on storage.objects for select using (bucket_id = 'chat-media');
+drop policy if exists chat_media_upload on storage.objects;
+create policy chat_media_upload on storage.objects for insert to authenticated with check (
+  bucket_id = 'chat-media' and (storage.foldername(name))[1] = auth.uid()::text
+);
+
+-- ============================================================
+-- إعدادات الغروب: الصورة، الكنية، عرض الأعضاء، التعديل، الحذف والخروج
+-- ============================================================
+alter table public.chat_groups add column if not exists image_url text;
+alter table public.chat_group_members add column if not exists nickname text not null default '';
+
+-- دالة مساعدة لتجنب التكرار اللانهائي في سياسات RLS
+create or replace function public.is_chat_group_member(p_group_id uuid)
+returns boolean language sql stable security definer set search_path = public as $$
+  select exists (
+    select 1 from public.chat_group_members m
+    where m.group_id = p_group_id and m.user_id = auth.uid()
+  ) or exists (
+    select 1 from public.chat_groups g
+    where g.id = p_group_id and g.created_by = auth.uid()
+  );
+$$;
+grant execute on function public.is_chat_group_member(uuid) to authenticated;
+
+-- سياسة قراءة الأعضاء: يمكن لكل عضو في الغروب رؤية بقية الأعضاء وعددهم
+drop policy if exists chat_group_members_select on public.chat_group_members;
+create policy chat_group_members_select on public.chat_group_members for select to authenticated using (
+  public.is_chat_group_member(group_id)
+);
+
+-- تعديل الغروب وحذفه للمسؤول (صانع الغروب) فقط
+drop policy if exists chat_groups_update on public.chat_groups;
+create policy chat_groups_update on public.chat_groups for update to authenticated
+  using (created_by = auth.uid())
+  with check (created_by = auth.uid());
+
+drop policy if exists chat_groups_delete on public.chat_groups;
+create policy chat_groups_delete on public.chat_groups for delete to authenticated
+  using (created_by = auth.uid());
+
+-- تعديل العضوية (الكنية الشخصية) والخروج من الغروب
+drop policy if exists chat_group_members_update on public.chat_group_members;
+create policy chat_group_members_update on public.chat_group_members for update to authenticated
+  using (user_id = auth.uid())
+  with check (user_id = auth.uid());
+
+drop policy if exists chat_group_members_delete on public.chat_group_members;
+create policy chat_group_members_delete on public.chat_group_members for delete to authenticated
+  using (
+    user_id = auth.uid() or exists (
+      select 1 from public.chat_groups g where g.id = group_id and g.created_by = auth.uid()
+    )
+  );
+
+-- تعديل اسم/أيقونة/صورة الغروب (صانع الغروب فقط)
+create or replace function public.update_chat_group(
+  p_group_id uuid,
+  p_name text default null,
+  p_icon text default null,
+  p_image_url text default null,
+  p_clear_image boolean default false
+)
+returns boolean language plpgsql security definer set search_path = public as $$
+begin
+  if not exists (select 1 from public.chat_groups where id = p_group_id and created_by = auth.uid()) then
+    raise exception 'not admin';
+  end if;
+  update public.chat_groups
+  set
+    name = case when p_name is not null and char_length(btrim(p_name)) between 1 and 40 then btrim(p_name) else name end,
+    icon = case when p_icon is not null and char_length(btrim(p_icon)) > 0 then btrim(p_icon) else icon end,
+    image_url = case when p_clear_image then null when p_image_url is not null then p_image_url else image_url end
+  where id = p_group_id;
+  return true;
+end $$;
+grant execute on function public.update_chat_group(uuid, text, text, text, boolean) to authenticated;
+
+-- حذف الغروب مع جميع رسائله وأعضائه (صانع الغروب فقط)
+create or replace function public.delete_chat_group(p_group_id uuid)
+returns boolean language plpgsql security definer set search_path = public as $$
+begin
+  if not exists (select 1 from public.chat_groups where id = p_group_id and created_by = auth.uid()) then
+    raise exception 'not admin';
+  end if;
+  delete from public.chat_messages where room_key = 'grp:' || p_group_id::text;
+  delete from public.chat_groups where id = p_group_id;
+  return true;
+end $$;
+grant execute on function public.delete_chat_group(uuid) to authenticated;
+
+-- خروج العضو العادي من الغروب
+create or replace function public.leave_chat_group(p_group_id uuid)
+returns boolean language plpgsql security definer set search_path = public as $$
+begin
+  if exists (select 1 from public.chat_groups where id = p_group_id and created_by = auth.uid()) then
+    raise exception 'admin cannot leave';
+  end if;
+  delete from public.chat_group_members where group_id = p_group_id and user_id = auth.uid();
+  return true;
+end $$;
+grant execute on function public.leave_chat_group(uuid) to authenticated;
+
+-- تغيير كنية العضو داخل الغروب
+create or replace function public.set_chat_group_nickname(p_group_id uuid, p_nickname text)
+returns boolean language plpgsql security definer set search_path = public as $$
+declare
+  clean text := left(btrim(coalesce(p_nickname, '')), 25);
+begin
+  if not public.is_chat_group_member(p_group_id) then
+    raise exception 'not member';
+  end if;
+  update public.chat_group_members
+  set nickname = clean
+  where group_id = p_group_id and user_id = auth.uid();
+  return true;
+end $$;
+grant execute on function public.set_chat_group_nickname(uuid, text) to authenticated;
+
+-- جلب قائمة أعضاء الغروب مع الكنيات وصلاحية المسؤول
+create or replace function public.get_chat_group_members(p_group_id uuid)
+returns table(
+  user_id uuid,
+  display_name text,
+  avatar_url text,
+  nickname text,
+  is_admin boolean,
+  joined_at timestamptz
+) language plpgsql stable security definer set search_path = public as $$
+declare
+  creator uuid;
+begin
+  if not public.is_chat_group_member(p_group_id) then
+    return;
+  end if;
+  select created_by into creator from public.chat_groups where id = p_group_id;
+  return query
+    select
+      m.user_id,
+      coalesce(nullif(btrim(p.display_name), ''), 'عضو') as display_name,
+      p.avatar_url,
+      coalesce(m.nickname, '') as nickname,
+      (m.user_id = creator) as is_admin,
+      m.joined_at
+    from public.chat_group_members m
+    left join public.profiles p on p.id = m.user_id
+    where m.group_id = p_group_id
+    order by (m.user_id = creator) desc, m.joined_at asc;
+end $$;
+grant execute on function public.get_chat_group_members(uuid) to authenticated;
