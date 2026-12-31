@@ -3305,20 +3305,37 @@ loadAllData();
     });
   }
 
+  function dataUrlToBlob(dataUrl) {
+    const parts = dataUrl.split(',');
+    const mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/jpeg';
+    const bin = atob(parts[1] || '');
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  }
+
   async function uploadOwnerImg(file) {
-    if (!file) return '';
+    if (!file) return { url: '', err: '' };
+    let dataUrl = '';
+    try { dataUrl = await compressImg(file); } catch (e) {}
     if (sb() && api().user && api().user()) {
       try {
-        const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
-        const path = `${api().user().id}/owner-${Date.now()}.${ext}`;
-        const up = await sb().storage.from('chat-media').upload(path, file, { upsert: false, contentType: file.type });
+        const blob = dataUrl && dataUrl.startsWith('data:image/') ? dataUrlToBlob(dataUrl) : file;
+        const mime = blob.type || file.type || 'image/jpeg';
+        const ext = mime.includes('png') ? 'png' : mime.includes('webp') ? 'webp' : 'jpg';
+        const path = `${api().user().id}/owner-${Date.now()}-${Math.random().toString(36).slice(2,6)}.${ext}`;
+        const up = await sb().storage.from('chat-media').upload(path, blob, { upsert: false, contentType: mime });
         if (!up.error) {
           const pub = sb().storage.from('chat-media').getPublicUrl(path);
-          if (pub && pub.data && pub.data.publicUrl) return pub.data.publicUrl;
+          if (pub && pub.data && pub.data.publicUrl) return { url: pub.data.publicUrl, err: '' };
+        } else {
+          return { url: dataUrl || '', err: up.error.message || 'upload failed' };
         }
-      } catch (e) {}
+      } catch (e) {
+        return { url: dataUrl || '', err: (e && e.message) || 'upload error' };
+      }
     }
-    return await compressImg(file);
+    return { url: dataUrl || '', err: '' };
   }
 
   function showConfirm(message, onYes) {
@@ -3428,6 +3445,14 @@ loadAllData();
         tm.style.marginInlineStart = '8px';
         tm.style.opacity = '.8';
         src.append(tm);
+      }
+      if (isOwner()) {
+        const badge = el('span', 'pill', p.source === 'cloud' ? '☁️ للجميع' : '📱 محلي فقط');
+        badge.style.marginInlineStart = '8px';
+        badge.style.fontSize = '.72rem';
+        badge.style.padding = '2px 8px';
+        badge.style.opacity = '.9';
+        src.append(badge);
       }
       const delBtn = el('button', 'owner-item-del');
       delBtn.type = 'button'; delBtn.hidden = !isOwner();
@@ -3557,7 +3582,9 @@ loadAllData();
       const body = bodyTa.value.trim();
       if (!body) { toast(OT('اكتب نص المنشور أولاً.')); return; }
       submit.disabled = true;
-      const image_url = chosenFile ? await uploadOwnerImg(chosenFile) : '';
+      const upRes = chosenFile ? await uploadOwnerImg(chosenFile) : { url: '', err: '' };
+      if (upRes.err) toast('⚠️ خطأ رفع الصورة: ' + upRes.err);
+      const image_url = upRes.url || '';
       const payload = {
         body,
         source_label: srcSel.value || 'الموقع نفسه',
@@ -3566,6 +3593,7 @@ loadAllData();
         created_at: new Date().toISOString()
       };
       let item = { id: 'lp_' + Date.now(), ...payload, source: 'local' };
+      let cloudErr = '';
       if (sb()) {
         try {
           const ins = await sb().from('site_posts').insert({
@@ -3575,14 +3603,16 @@ loadAllData();
             image_url: payload.image_url
           }).select('id,body,source_label,source_url,image_url,created_at').single();
           if (!ins.error && ins.data) item = { ...ins.data, source: 'cloud' };
-        } catch (err) {}
+          else if (ins.error) cloudErr = ins.error.message || 'insert failed';
+        } catch (err) { cloudErr = (err && err.message) || 'network error'; }
       }
       if (item.source === 'local') {
         const loc = getLoc(K_POSTS); loc.unshift(item); setLoc(K_POSTS, loc);
       }
       ownerPosts.unshift(item);
       renderOwnerPosts();
-      toast(OT('تم نشر المنشور ✓'));
+      if (cloudErr) toast('⚠️ حُفظ محلياً فقط: ' + cloudErr);
+      else toast(OT('تم نشر المنشور ✓'));
       d.close(); d.remove();
     });
 
@@ -3655,7 +3685,9 @@ loadAllData();
       const description = dTa.value.trim();
       if (!title || !description) { toast(OT('أدخل اسم المشروع ووصفه.')); return; }
       submit.disabled = true;
-      const image_url = chosenFile ? await uploadOwnerImg(chosenFile) : '';
+      const upRes = chosenFile ? await uploadOwnerImg(chosenFile) : { url: '', err: '' };
+      if (upRes.err) toast('⚠️ خطأ رفع الصورة: ' + upRes.err);
+      const image_url = upRes.url || '';
       const payload = {
         title,
         description,
@@ -3665,6 +3697,7 @@ loadAllData();
         created_at: new Date().toISOString()
       };
       let item = { id: 'lj_' + Date.now(), ...payload, source: 'local' };
+      let cloudErr = '';
       if (sb()) {
         try {
           const ins = await sb().from('site_projects').insert({
@@ -3675,14 +3708,16 @@ loadAllData();
             image_url: payload.image_url
           }).select('id,title,description,tag,link_url,image_url,created_at').single();
           if (!ins.error && ins.data) item = { ...ins.data, source: 'cloud' };
-        } catch (err) {}
+          else if (ins.error) cloudErr = ins.error.message || 'insert failed';
+        } catch (err) { cloudErr = (err && err.message) || 'network error'; }
       }
       if (item.source === 'local') {
         const loc = getLoc(K_PROJECTS); loc.unshift(item); setLoc(K_PROJECTS, loc);
       }
       ownerProjects.unshift(item);
       renderOwnerProjects();
-      toast(OT('تم نشر المشروع ✓'));
+      if (cloudErr) toast('⚠️ حُفظ محلياً فقط: ' + cloudErr);
+      else toast(OT('تم نشر المشروع ✓'));
       d.close(); d.remove();
     });
 
